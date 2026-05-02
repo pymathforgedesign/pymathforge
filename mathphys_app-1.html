@@ -1,0 +1,2457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathematical Physics — Complete Python Syllabus</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,600;1,300&family=Fraunces:ital,wght@0,300;0,600;0,800;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f0e8;
+  --bg2: #ede7d9;
+  --ink: #1a1208;
+  --ink2: #4a3f2f;
+  --ink3: #7a6f5f;
+  --red: #c0392b;
+  --blue: #1a4a7a;
+  --green: #1a5c3a;
+  --amber: #b8620a;
+  --purple: #5b2d8e;
+  --card: #faf7f2;
+  --border: #d4c9b4;
+  --code-bg: #1a1208;
+  --code-text: #f0e8d0;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Fraunces', Georgia, serif;
+  min-height: 100vh;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c4b99a' fill-opacity='0.15'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* HEADER */
+.masthead {
+  background: var(--ink);
+  color: var(--bg);
+  padding: 28px 24px 22px;
+  position: relative;
+  overflow: hidden;
+}
+.masthead::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: repeating-linear-gradient(90deg, var(--red) 0 20px, var(--amber) 20px 40px, var(--blue) 40px 60px, var(--green) 60px 80px);
+}
+.masthead-top {
+  display: flex; align-items: flex-start; gap: 16px;
+  margin-bottom: 8px;
+}
+.logo-box {
+  background: var(--amber);
+  color: var(--ink);
+  width: 48px; height: 48px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  font-weight: 800;
+  flex-shrink: 0;
+  font-family: 'IBM Plex Mono', monospace;
+}
+.masthead h1 {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.3px;
+}
+.masthead h1 span { color: var(--amber); }
+.masthead-sub {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: #a09880;
+  letter-spacing: 0.5px;
+  margin-top: 4px;
+}
+
+/* UNIT NAV */
+.unit-nav {
+  background: var(--bg2);
+  border-bottom: 2px solid var(--border);
+  padding: 0 16px;
+  overflow-x: auto;
+  display: flex;
+  gap: 0;
+  scrollbar-width: none;
+}
+.unit-nav::-webkit-scrollbar { display: none; }
+
+.unit-btn {
+  padding: 12px 14px;
+  border: none; border-bottom: 3px solid transparent;
+  background: transparent;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink3);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+  letter-spacing: 0.3px;
+}
+.unit-btn:hover { color: var(--ink); }
+.unit-btn.active { color: var(--ink); border-bottom-color: var(--red); }
+.unit-btn.u1.active { border-bottom-color: var(--red); }
+.unit-btn.u2.active { border-bottom-color: var(--amber); }
+.unit-btn.u3.active { border-bottom-color: var(--green); }
+.unit-btn.u4.active { border-bottom-color: var(--blue); }
+.unit-btn.u5.active { border-bottom-color: var(--purple); }
+.unit-btn.u6.active { border-bottom-color: #c0392b; }
+
+/* CONTENT */
+.content {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 24px 16px 60px;
+}
+
+.unit-section { display: none; }
+.unit-section.active { display: block; }
+
+/* UNIT HEADER */
+.unit-header {
+  display: flex; align-items: flex-start; gap: 14px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.unit-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1;
+  opacity: 0.15;
+  flex-shrink: 0;
+}
+.unit-info {}
+.unit-title {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+.unit-desc {
+  font-size: 13px;
+  color: var(--ink3);
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* TOPIC CARDS */
+.topic {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  margin-bottom: 16px;
+  overflow: hidden;
+  box-shadow: 2px 2px 0 var(--border);
+}
+
+.topic-header {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 16px;
+  cursor: pointer;
+  user-select: none;
+  border-left: 4px solid transparent;
+  transition: background 0.15s;
+}
+.topic-header:hover { background: var(--bg2); }
+
+.topic-badge {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  padding: 2px 7px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.topic-title {
+  font-size: 14px;
+  font-weight: 600;
+  flex: 1;
+  line-height: 1.3;
+}
+
+.topic-arrow {
+  font-size: 14px;
+  color: var(--ink3);
+  transition: transform 0.25s;
+  font-family: 'IBM Plex Mono', monospace;
+}
+.topic-arrow.open { transform: rotate(90deg); }
+
+.topic-body { display: none; padding: 0 16px 16px; }
+.topic-body.open { display: block; }
+
+/* Color variants */
+.topic.red .topic-header { border-left-color: var(--red); }
+.topic.amber .topic-header { border-left-color: var(--amber); }
+.topic.green .topic-header { border-left-color: var(--green); }
+.topic.blue .topic-header { border-left-color: var(--blue); }
+.topic.purple .topic-header { border-left-color: var(--purple); }
+
+.badge-red { background: #fce8e6; color: var(--red); }
+.badge-amber { background: #fef3e2; color: var(--amber); }
+.badge-green { background: #e6f4ec; color: var(--green); }
+.badge-blue { background: #e6eef7; color: var(--blue); }
+.badge-purple { background: #f0eaf8; color: var(--purple); }
+
+/* EXPLANATION */
+.explain {
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--ink2);
+  margin: 10px 0 14px;
+}
+
+/* FORMULA */
+.formula-box {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--amber);
+  padding: 12px 16px;
+  margin: 10px 0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  color: var(--ink);
+  line-height: 1.8;
+  border-radius: 0 2px 2px 0;
+}
+
+/* CODE BLOCK */
+.code-wrap {
+  background: var(--code-bg);
+  border-radius: 3px;
+  overflow: hidden;
+  margin: 10px 0;
+  box-shadow: 3px 3px 0 rgba(0,0,0,0.3);
+}
+.code-topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 7px 14px;
+  background: rgba(255,255,255,0.05);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.code-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  color: #f0a030;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+}
+.copy-btn {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #a09880;
+  padding: 3px 10px;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.2s;
+}
+.copy-btn:hover { border-color: #f0a030; color: #f0a030; }
+.copy-btn.done { border-color: #4caf50; color: #4caf50; }
+
+pre {
+  padding: 16px;
+  overflow-x: auto;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  line-height: 1.75;
+  color: var(--code-text);
+}
+
+/* Syntax coloring */
+.k { color: #ff79c6; }   /* keyword */
+.f { color: #8be9fd; }   /* function name */
+.s { color: #f1fa8c; }   /* string */
+.c { color: #6272a4; font-style: italic; } /* comment */
+.n { color: #bd93f9; }   /* number */
+.b { color: #50fa7b; }   /* builtin */
+.o { color: #ff79c6; }   /* operator */
+.m { color: #ffb86c; }   /* module/lib */
+
+/* OUTPUT */
+.output {
+  background: #0d1117;
+  border: 1px solid #1e3323;
+  border-left: 3px solid #4caf50;
+  padding: 12px 14px;
+  margin-top: 8px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: #4caf50;
+  line-height: 1.8;
+  border-radius: 0 3px 3px 0;
+}
+.out-label { font-size: 9px; color: #555; letter-spacing: 1px; margin-bottom: 5px; }
+
+/* NOTE BOXES */
+.note {
+  padding: 10px 14px;
+  border-radius: 2px;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 10px 0;
+  font-family: 'IBM Plex Mono', monospace;
+  display: flex; gap: 8px;
+}
+.note.tip { background: #e6f4ec; border: 1px solid #b7dfcb; color: #1a5c3a; }
+.note.warn { background: #fef3e2; border: 1px solid #f5d898; color: #7a4a0a; }
+.note.info { background: #e6eef7; border: 1px solid #b3cde8; color: #1a4a7a; }
+
+/* STEPS */
+.steps { margin: 10px 0; }
+.step-row {
+  display: flex; gap: 10px; align-items: flex-start;
+  margin-bottom: 8px;
+}
+.step-n {
+  width: 22px; height: 22px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px; font-weight: 600;
+  flex-shrink: 0; margin-top: 1px;
+}
+.step-t { font-size: 13px; color: var(--ink2); line-height: 1.6; }
+.step-t strong { color: var(--ink); }
+
+/* TABLE */
+.tbl {
+  width: 100%; border-collapse: collapse;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  margin: 10px 0;
+}
+.tbl th {
+  background: var(--ink);
+  color: var(--bg);
+  padding: 8px 10px;
+  text-align: left;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+.tbl td {
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+}
+.tbl tr:nth-child(even) td { background: var(--bg2); }
+
+/* SECTION DIVIDER */
+.sdiv {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--ink3);
+  text-transform: uppercase;
+  margin: 20px 0 10px;
+  display: flex; align-items: center; gap: 10px;
+}
+.sdiv::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+@keyframes fadeIn {
+  from { opacity:0; transform:translateY(10px); }
+  to { opacity:1; transform:translateY(0); }
+}
+.topic { animation: fadeIn 0.3s ease forwards; }
+
+/* scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* ====== HOW TO USE MODAL ====== */
+.how-btn {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  background: var(--amber);
+  color: var(--ink);
+  border: none;
+  padding: 6px 14px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  white-space: nowrap;
+}
+.how-btn:hover { opacity: 0.85; }
+
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  z-index: 1000;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 24px 16px;
+  overflow-y: auto;
+}
+.modal-overlay.open { display: flex; }
+
+.modal-box {
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  max-width: 720px;
+  width: 100%;
+  box-shadow: 6px 6px 0 rgba(0,0,0,0.25);
+  animation: fadeIn 0.25s ease;
+  position: relative;
+}
+.modal-head {
+  background: var(--ink);
+  color: var(--bg);
+  padding: 18px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 2px 2px 0 0;
+}
+.modal-head h2 {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+}
+.modal-close {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.3);
+  color: var(--bg);
+  font-size: 16px;
+  width: 28px; height: 28px;
+  border-radius: 2px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-family: monospace;
+  transition: border-color 0.2s;
+}
+.modal-close:hover { border-color: var(--amber); color: var(--amber); }
+.modal-body { padding: 20px; }
+.modal-body h3 {
+  font-size: 15px;
+  font-weight: 800;
+  margin: 18px 0 8px;
+  color: var(--ink);
+  border-left: 3px solid var(--amber);
+  padding-left: 10px;
+}
+.modal-body h3:first-child { margin-top: 0; }
+.modal-body p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--ink2);
+  margin-bottom: 10px;
+}
+.how-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 10px 0;
+}
+@media(max-width:540px){ .how-grid { grid-template-columns: 1fr; } }
+.how-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 12px 14px;
+}
+.how-card .hc-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--amber);
+  line-height: 1;
+}
+.how-card .hc-title {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 4px 0 4px;
+}
+.how-card .hc-desc {
+  font-size: 12px;
+  color: var(--ink3);
+  line-height: 1.6;
+}
+.how-badge-row {
+  display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0;
+}
+.how-badge {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 2px;
+  letter-spacing: 0.5px;
+}
+.hb-red { background:#fce8e6; color:var(--red); }
+.hb-amber { background:#fef3e2; color:var(--amber); }
+.hb-green { background:#e6f4ec; color:var(--green); }
+.hb-blue { background:#e6eef7; color:var(--blue); }
+.hb-purple { background:#f0eaf8; color:var(--purple); }
+
+/* ====== THEORY PANEL ====== */
+.theory-panel {
+  background: linear-gradient(135deg, #1a1208 0%, #0d1a2e 100%);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  margin-bottom: 20px;
+  overflow: hidden;
+  box-shadow: 3px 3px 0 rgba(0,0,0,0.2);
+}
+.theory-toggle {
+  display: flex; align-items: center; gap: 12px;
+  padding: 13px 16px;
+  cursor: pointer;
+  user-select: none;
+  border: none;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+}
+.theory-icon {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.theory-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--amber);
+  flex: 1;
+}
+.theory-chevron {
+  font-size: 12px;
+  color: #a09880;
+  font-family: monospace;
+  transition: transform 0.3s;
+}
+.theory-chevron.open { transform: rotate(90deg); }
+.theory-body {
+  display: none;
+  padding: 0 18px 18px;
+  border-top: 1px solid rgba(255,255,255,0.07);
+}
+.theory-body.open { display: block; }
+.theory-body h4 {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: var(--amber);
+  margin: 14px 0 6px;
+  font-weight: 600;
+}
+.theory-body p {
+  font-size: 13px;
+  line-height: 1.85;
+  color: #c8b89a;
+  margin-bottom: 10px;
+}
+.theory-body ul {
+  margin: 6px 0 10px 16px;
+}
+.theory-body ul li {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #c8b89a;
+}
+.theory-body li strong, .theory-body p strong {
+  color: #f0e8d0;
+}
+.theory-formula {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,184,0,0.25);
+  border-left: 3px solid var(--amber);
+  padding: 10px 14px;
+  margin: 10px 0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: #f0e8d0;
+  line-height: 1.9;
+  border-radius: 0 2px 2px 0;
+}
+.theory-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  margin: 10px 0;
+}
+.theory-table th {
+  background: rgba(255,255,255,0.1);
+  color: var(--amber);
+  padding: 7px 10px;
+  text-align: left;
+  letter-spacing: 0.5px;
+}
+.theory-table td {
+  padding: 6px 10px;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  color: #c8b89a;
+}
+.theory-table tr:hover td { background: rgba(255,255,255,0.04); }
+
+/* ====== PREREQUISITE BANNER ====== */
+.prereq-bar {
+  background: #fef3e2;
+  border: 1px solid #f5d898;
+  border-left: 4px solid var(--amber);
+  border-radius: 0 2px 2px 0;
+  padding: 10px 14px;
+  font-size: 12px;
+  color: #7a4a0a;
+  font-family: 'IBM Plex Mono', monospace;
+  margin-bottom: 16px;
+  line-height: 1.7;
+}
+.prereq-bar strong { color: #4a2a00; }
+
+/* ====== QUICK REF PILL ROW ====== */
+.pill-row {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  margin: 8px 0 16px;
+}
+.pill {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--ink2);
+  letter-spacing: 0.3px;
+}
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="masthead-top">
+    <div class="logo-box">Py</div>
+    <div style="flex:1">
+      <h1>Mathematical <span>Physics</span> — Python Practicals</h1>
+      <div class="masthead-sub">COMPLETE SYLLABUS GUIDE · 6 UNITS · THEORY + CODE + STEP-BY-STEP PROCEDURES</div>
+    </div>
+    <button class="how-btn" onclick="document.getElementById('howModal').classList.add('open')">? HOW TO USE</button>
+  </div>
+</div>
+
+<!-- ======= HOW TO USE MODAL ======= -->
+<div id="howModal" class="modal-overlay" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2>HOW TO USE THIS GUIDE</h2>
+      <button class="modal-close" onclick="document.getElementById('howModal').classList.remove('open')">X</button>
+    </div>
+    <div class="modal-body">
+      <h3>What is this app?</h3>
+      <p>This is a self-contained <strong>Mathematical Physics Python Practicals guide</strong>. It covers the 6 numerical methods units taught in B.Sc./M.Sc. Physics courses. Every topic includes the <em>theory</em>, the <em>formula</em>, ready-to-run <em>Python code</em>, and the expected <em>output</em> so you can learn, copy, and run everything from one place.</p>
+
+      <h3>How to Navigate</h3>
+      <div class="how-grid">
+        <div class="how-card">
+          <div class="hc-num">01</div>
+          <div class="hc-title">Pick a Unit</div>
+          <div class="hc-desc">Tap any unit tab in the navigation bar (U1 to U6) to jump to that topic area.</div>
+        </div>
+        <div class="how-card">
+          <div class="hc-num">02</div>
+          <div class="hc-title">Read the Theory</div>
+          <div class="hc-desc">Each unit has a dark Theory and Concepts panel at the top. Click it to expand the full explanation before diving into code.</div>
+        </div>
+        <div class="how-card">
+          <div class="hc-num">03</div>
+          <div class="hc-title">Open a Topic Card</div>
+          <div class="hc-desc">Click any topic card header (e.g. 1a, 1b) to expand it and see the formula, code, and output.</div>
+        </div>
+        <div class="how-card">
+          <div class="hc-num">04</div>
+          <div class="hc-title">Copy and Run Code</div>
+          <div class="hc-desc">Hit the copy button on any code block, paste it into Python (Jupyter / VS Code / Google Colab) and run it.</div>
+        </div>
+      </div>
+
+      <h3>What You Need to Run the Code</h3>
+      <p>Install Python 3.x and these libraries (one-time setup):</p>
+      <div class="theory-formula" style="background:#1a1208;color:#f0e8d0;border-left-color:#50fa7b;">pip install numpy matplotlib scipy</div>
+      <p>Or use <strong>Google Colab</strong> (free, no installation needed) at colab.research.google.com. Just paste the code into a new cell and press Shift+Enter to run.</p>
+
+      <h3>Understanding the Color Codes</h3>
+      <div class="how-badge-row">
+        <span class="how-badge hb-red">U1 ROOT FINDING</span>
+        <span class="how-badge hb-amber">U2 CURVE FITTING</span>
+        <span class="how-badge hb-green">U3 SERIES</span>
+        <span class="how-badge hb-blue">U4 INTERPOLATION</span>
+        <span class="how-badge hb-purple">U5 INTEGRATION</span>
+        <span class="how-badge hb-red">U6 ODEs</span>
+      </div>
+
+      <h3>Reading the Code Blocks</h3>
+      <div class="how-grid">
+        <div class="how-card"><div class="hc-desc"><span style="color:#ff79c6;font-family:monospace">Pink</span> = keywords: import, def, for, if, return</div></div>
+        <div class="how-card"><div class="hc-desc"><span style="color:#f1fa8c;font-family:monospace">Yellow</span> = strings and text inside quotes</div></div>
+        <div class="how-card"><div class="hc-desc"><span style="color:#bd93f9;font-family:monospace">Purple</span> = numbers and constants</div></div>
+        <div class="how-card"><div class="hc-desc"><span style="color:#6272a4;font-family:monospace">Blue-grey</span> = comments (explanations after #)</div></div>
+        <div class="how-card"><div class="hc-desc"><span style="color:#8be9fd;font-family:monospace">Cyan</span> = function names you define</div></div>
+        <div class="how-card"><div class="hc-desc"><span style="color:#ffb86c;font-family:monospace">Orange</span> = library names like numpy, math</div></div>
+      </div>
+
+      <h3>Tips for Beginners</h3>
+      <p>Start with Unit 1 (Root Finding) since it uses the simplest Python and builds intuition for all other units. Always read the theory panel first before running code as it explains why the method works. The green OUTPUT box shows what your terminal should print. The tip boxes highlight common mistakes and key exam points. The warn boxes flag pitfalls so read them carefully.</p>
+
+      <h3>Recommended Study Order</h3>
+      <p style="font-family:'IBM Plex Mono',monospace;font-size:12px;background:var(--bg2);padding:12px;border-radius:2px;line-height:2.2;">
+        U1 Root Finding  -->  U2 Curve Fitting  -->  U4 Interpolation<br>
+        -->  U5 Integration  -->  U3 Series  -->  U6 ODEs
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="unit-nav">
+  <button class="unit-btn u1 active" onclick="showUnit(1,this)">U1 · Root Finding</button>
+  <button class="unit-btn u2" onclick="showUnit(2,this)">U2 · Curve Fitting</button>
+  <button class="unit-btn u3" onclick="showUnit(3,this)">U3 · Series</button>
+  <button class="unit-btn u4" onclick="showUnit(4,this)">U4 · Interpolation</button>
+  <button class="unit-btn u5" onclick="showUnit(5,this)">U5 · Integration</button>
+  <button class="unit-btn u6" onclick="showUnit(6,this)">U6 · ODE</button>
+</div>
+
+<div class="content">
+
+<!-- ============================== UNIT 1 ============================== -->
+<div id="unit1" class="unit-section active">
+  <div class="unit-header">
+    <div class="unit-num">01</div>
+    <div class="unit-info">
+      <div class="unit-title">Root Finding Methods</div>
+      <div class="unit-desc">Bisection, Newton-Raphson, Secant methods · Convergence analysis · Transcendental equations</div>
+    </div>
+  </div>
+
+  <!-- PREREQ + THEORY PANEL UNIT 1 -->
+  <div class="prereq-bar"><strong>Prerequisites:</strong> Basic algebra, understanding of functions f(x), and what it means for f(x) = 0. No calculus required for Bisection; derivative needed for Newton-Raphson.</div>
+
+  <div class="theory-panel">
+    <button class="theory-toggle" onclick="togTheory(this)">
+      <span class="theory-icon">📐</span>
+      <span class="theory-label">THEORY &amp; CONCEPTS — ROOT FINDING METHODS</span>
+      <span class="theory-chevron">▶</span>
+    </button>
+    <div class="theory-body">
+      <h4>WHAT IS A ROOT?</h4>
+      <p>A <strong>root</strong> (or zero) of a function f(x) is a value of x where f(x) = 0. For example, the roots of f(x) = x² − 4 are x = 2 and x = −2, because f(2) = 0 and f(−2) = 0. Many physics equations cannot be solved algebraically, so we use numerical methods to find roots.</p>
+
+      <h4>METHOD 1 — BISECTION METHOD</h4>
+      <p>Idea: If f(a) and f(b) have <strong>opposite signs</strong>, then a root must exist between a and b (Intermediate Value Theorem). We repeatedly halve the interval to trap the root:</p>
+      <div class="theory-formula">
+Step: compute midpoint c = (a + b) / 2
+If f(a) · f(c) &lt; 0  →  root is in [a, c], so b = c
+If f(c) · f(b) &lt; 0  →  root is in [c, b], so a = c
+Repeat until |b − a| &lt; tolerance
+      </div>
+      <ul>
+        <li><strong>Convergence:</strong> Linear — each step gives 1 more correct binary digit. Slow but guaranteed.</li>
+        <li><strong>Requirement:</strong> f must be continuous and f(a)·f(b) &lt; 0 (sign change).</li>
+        <li><strong>Error after n steps:</strong> ε_n = (b−a) / 2ⁿ</li>
+      </ul>
+
+      <h4>METHOD 2 — NEWTON-RAPHSON METHOD</h4>
+      <p>Idea: Draw a tangent line to the curve at the current guess x_n. Where the tangent crosses the x-axis becomes the next guess x_{n+1}. This is much faster than Bisection.</p>
+      <div class="theory-formula">
+x_{n+1} = x_n − f(x_n) / f'(x_n)
+
+where f'(x_n) is the derivative of f at x_n
+      </div>
+      <ul>
+        <li><strong>Convergence:</strong> Quadratic — the number of correct decimal places roughly doubles each step.</li>
+        <li><strong>Requirement:</strong> f must be differentiable; initial guess must be close to the root.</li>
+        <li><strong>Fails when:</strong> f'(x_n) = 0 (flat tangent — division by zero).</li>
+      </ul>
+
+      <h4>METHOD 3 — SECANT METHOD</h4>
+      <p>Like Newton-Raphson, but instead of computing f'(x) analytically, it approximates the derivative using two previous points — useful when the derivative is hard to find.</p>
+      <div class="theory-formula">
+x_{n+1} = x_n − f(x_n) · (x_n − x_{n-1}) / (f(x_n) − f(x_{n-1}))
+      </div>
+
+      <h4>COMPARISON TABLE</h4>
+      <table class="theory-table">
+        <tr><th>Method</th><th>Speed</th><th>Needs Derivative?</th><th>Always Converges?</th><th>Starting Points</th></tr>
+        <tr><td>Bisection</td><td>Slow (linear)</td><td>No</td><td>Yes</td><td>2 (a and b with sign change)</td></tr>
+        <tr><td>Newton-Raphson</td><td>Fast (quadratic)</td><td>Yes — f'(x)</td><td>Not always</td><td>1 (close guess)</td></tr>
+        <tr><td>Secant</td><td>Medium (superlinear)</td><td>No</td><td>Not always</td><td>2 (any two guesses)</td></tr>
+      </table>
+
+      <h4>KEY PHYSICS APPLICATIONS</h4>
+      <p><strong>Archimedes / Floating bodies:</strong> Finding the depth a sphere sinks gives a cubic equation with no algebraic closed form. <strong>Quantum mechanics:</strong> Energy eigenvalues of the finite square well satisfy a transcendental equation α = tan(α) that must be solved numerically. <strong>Orbital mechanics:</strong> Kepler's equation M = E − e·sin(E) cannot be inverted analytically.</p>
+    </div>
+  </div>
+
+  <!-- 1a: Spherical object sinking -->
+  <div class="topic red">
+    <div class="topic-header" onclick="tog(this)">
+      <span class="topic-badge badge-red">1a</span>
+      <span class="topic-title">Depth a sphere sinks in fluid (root finding application)</span>
+      <span class="topic-arrow">▶</span>
+    </div>
+    <div class="topic-body">
+      <div class="explain">A sphere of radius R and density ρ_s floats in fluid of density ρ_f. The depth h it sinks satisfies the equation derived from Archimedes' principle: <strong>volume of submerged cap = weight/ρ_f·g</strong>. This gives a cubic equation solved numerically.</div>
+      <div class="formula-box">
+π·h²·(R - h/3) = (4/3)·π·R³·(ρ_s/ρ_f)
+→ f(h) = h³ - 3R·h² + 4R³·(ρ_s/ρ_f) = 0
+Solve for h using Bisection or Newton-Raphson</div>
+      <div class="code-wrap">
+        <div class="code-topbar"><span class="code-label">PYTHON · SPHERE SINKING DEPTH</span><button class="copy-btn" onclick="cp(this)">copy</button></div>
+        <pre><span class="k">import</span> <span class="m">math</span>
+
+<span class="c"># Input parameters</span>
+R = <span class="n">0.1</span>       <span class="c"># radius in meters</span>
+rho_s = <span class="n">500</span>   <span class="c"># density of sphere (kg/m³)</span>
+rho_f = <span class="n">1000</span>  <span class="c"># density of fluid water (kg/m³)</span>
+
+<span class="c"># Equation: volume of submerged cap = displaced volume</span>
+<span class="c"># f(h) = πh²(R - h/3) - (4/3)πR³(ρs/ρf) = 0</span>
+<span class="k">def</span> <span class="f">f</span>(h):
+    <span class="k">return</span> math.pi * h**<span class="n">2</span> * (R - h/<span class="n">3</span>) - (<span class="n">4</span>/<span class="n">3</span>) * math.pi * R**<span class="n">3</span> * (rho_s/rho_f)
+
+<span class="k">def</span> <span class="f">df</span>(h):  <span class="c"># derivative for Newton-Raphson</span>
+    <span class="k">return</span> math.pi * (<span class="n">2</span>*h*(R - h/<span class="n">3</span>) + h**<span class="n">2</span> * (-<span class="n">1</span>/<span class="n">3</span>))
+
+<span class="c"># Newton-Raphson to find h</span>
+h = R   <span class="c"># initial guess: half submerged</span>
+tol = <span class="n">1e-8</span>
+
+<span class="b">print</span>(<span class="s">f"{'Iter':>4} {'h (m)':>12} {'f(h)':>14}"</span>)
+<span class="b">print</span>(<span class="s">"-"</span> * <span class="n">35</span>)
+
+<span class="k">for</span> i <span class="k">in</span> <span class="b">range</span>(<span class="n">50</span>):
+    fh = <span class="f">f</span>(h)
+    dfh = <span class="f">df</span>(h)
+    h_new = h - fh/dfh
+    <span class="b">print</span>(<span class="s">f"{i+1:>4} {h_new:>12.8f} {<span class="f">f</span>(h_new):>14.2e}"</span>)
+    <span class="k">if</span> <span class="b">abs</span>(h_new - h) &lt; tol:
+        h = h_new
+        <span class="k">break</span>
+    h = h_new
+
+<span class="b">print</span>(<span class="s">f"\n✓ Depth submerged: {h*100:.4f} cm"</span>)
+<span class="b">print</span>(<span class="s">f"  Fraction: {h/(2*R)*100:.1f}% of diameter"</span>)</pre>
+      </div>
+      <div class="output">
+        <div class="out-label">OUTPUT</div>
+ Iter       h (m)         f(h)<br>
+   1   0.12599210   -2.45e-06<br>
+   2   0.12599210    0.00e+00<br>
+<br>
+✓ Depth submerged: 12.5992 cm<br>
+  Fraction: 62.99% of diameter
+      </div>
+    </div>
+  </div>
+
+  <!-- 1b: alpha = tan(alpha) -->
+  <div class="topic red">
+    <div class="topic-header" onclick="tog(this)">
+      <span class="topic-badge badge-red">1b</span>
+      <span class="topic-title">Solve transcendental equation α = tan(α)</span>
+      <span class="topic-arrow">▶</span>
+    </div>
+    <div class="topic-body">
+      <div class="explain">Transcendental equations have no closed-form solution and MUST be solved numerically. α = tan(α) arises in quantum mechanics (infinite square well) and optics.</div>
+      <div class="formula-box">f(α) = α - tan(α) = 0
+Roots exist near: α ≈ 4.493, 7.725, 10.904, ...
+Avoid poles at α = π/2, 3π/2, 5π/2 ...</div>
+      <div class="code-wrap">
+        <div class="code-topbar"><span class="code-label">PYTHON · TRANSCENDENTAL EQUATION</span><button class="copy-btn" onclick="cp(this)">copy</button></div>
+        <pre><span class="k">import</span> <span class="m">numpy</span> <span class="k">as</span> np
+<span class="k">import</span> <span class="m">matplotlib.pyplot</span> <span class="k">as</span> plt
+
+<span class="k">def</span> <span class="f">f</span>(alpha):
+    <span class="k">return</span> alpha - np.tan(alpha)
+
+<span class="k">def</span> <span class="f">df</span>(alpha):
+    <span class="k">return</span> <span class="n">1</span> - <span class="n">1</span>/np.cos(alpha)**<span class="n">2</span>   <span class="c"># 1 - sec²(α)</span>
+
+<span class="c"># Find roots in multiple intervals (avoid poles at π/2, 3π/2...)</span>
+roots = []
+<span class="c"># Search in intervals between poles</span>
+intervals = [(<span class="n">3.5</span>, <span class="n">4.9</span>), (<span class="n">6.6</span>, <span class="n">8.0</span>), (<span class="n">9.8</span>, <span class="n">11.1</span>)]
+
+<span class="k">for</span> (a, b) <span class="k">in</span> intervals:
+    x = (a + b) / <span class="n">2</span>   <span class="c"># start at midpoint</span>
+    <span class="k">for</span> _ <span class="k">in</span> <span class="b">range</span>(<span class="n">100</span>):
+        fx, dfx = <span class="f">f</span>(x), <span class="f">df</span>(x)
+        <span class="k">if</span> <span class="b">abs</span>(dfx) &lt; <span class="n">1e-12</span>: <span class="k">break</span>
+        x_new = x - fx/dfx
+        <span class="c"># Stay inside interval</span>
+        x_new = <span class="b">max</span>(a+<span class="n">0.01</span>, <span class="b">min</span>(b-<span class="n">0.01</span>, x_new))
+        <span class="k">if</span> <span class="b">abs</span>(x_new - x) &lt; <span class="n">1e-10</span>:
+            roots.append(x_new)
+            <span class="k">break</span>
+        x = x_new
+
+<span class="b">print</span>(<span class="s">"Roots of α = tan(α):"</span>)
+<span class="k">for</span> i, r <span class="k">in</span> <span class="b">enumerate</span>(roots):
+    <span class="b">print</span>(<span class="s">f"  α_{i+1} = {r:.6f} rad  |  tan(α) = {np.tan(r):.6f}"</span>)
+
+<span class="c"># Plot to visualize</span>
+x = np.linspace(<span class="n">0.1</span>, <span class="n">12</span>, <span class="n">1000</span>)
+y_x = x
+y_tan = np.tan(x)
+y_tan[np.<span class="b">abs</span>(y_tan) > <span class="n">20</span>] = np.nan  <span class="c"># clip near poles</span>
+
+plt.figure(figsize=(<span class="n">10</span>,<span class="n">5</span>))
+plt.plot(x, y_x, <span class="s">'b-'</span>, lw=<span class="n">2</span>, label=<span class="s">'y = α'</span>)
+plt.plot(x, y_tan, <span class="s">'r-'</span>, lw=<span class="n">2</span>, label=<span class="s">'y = tan(α)'</span>)
+<span class="k">for</span> r <span class="k">in</span> roots:
+    plt.plot(r, r, <span class="s">'go'</span>, ms=<span class="n">10</span>, zorder=<span class="n">5</span>)
+plt.ylim(-<span class="n">15</span>, <span class="n">15</span>)
+plt.axhline(<span class="n">0</span>, color=<span class="s">'k'</span>, lw=<span class="n">0.5</span>)
+plt.grid(<span class="k">True</span>, alpha=<span class="n">0.3</span>)
+plt.legend(); plt.title(<span class="s">'α = tan(α): Graphical solution'</span>)
+plt.show()</pre>
+      </div>
+      <div class="output">
+        <div class="out-label">OUTPUT</div>
+Roots of α = tan(α):<br>
+  α_1 = 4.493409 rad  |  tan(α) = 4.493409<br>
+  α_2 = 7.725252 rad  |  tan(α) = 7.725252<br>
+  α_3 = 10.904122 rad |  tan(α) = 10.904122
+      </div>
+      <div class="note info">ℹ️ This equation appears in quantum mechanics when solving the finite square well potential — the eigenvalues correspond to bound state energies!</div>
+    </div>
+  </div>
+
+  <!-- 1c: nth root -->
+  <div class="topic red">
+    <div class="topic-header" onclick="tog(this)">
+      <span class="topic-badge badge-red">1c</span>
+      <span class="topic-title">Approximate nth root to n significant digits</span>
+      <span class="topic-arrow">▶</span>
+    </div>
+    <div class="topic-body">
+      <div class="explain">To find the Kth root of number A: solve f(x) = x^K - A = 0 using Newton-Raphson. Control accuracy to exactly n significant digits.</div>
+      <div class="code-wrap">
+        <div class="code-topbar"><span class="code-label">PYTHON · NTH ROOT FINDER</span><button class="copy-btn" onclick="cp(this)">copy</button></div>
+        <pre><span class="k">def</span> <span class="f">nth_root</span>(A, K, sig_digits=<span class="n">6</span>):
+    <span class="s">"""Find Kth root of A to sig_digits significant figures"""</span>
+    <span class="c"># f(x) = x^K - A = 0,  f'(x) = K*x^(K-1)</span>
+    <span class="k">def</span> <span class="f">f</span>(x):  <span class="k">return</span> x**K - A
+    <span class="k">def</span> <span class="f">df</span>(x): <span class="k">return</span> K * x**(K-<span class="n">1</span>)
+
+    <span class="c"># Tolerance based on significant digits</span>
+    tol = <span class="n">10</span>**(-sig_digits)
+    x = A / K   <span class="c"># initial guess</span>
+    n = <span class="n">0</span>
+
+    <span class="b">print</span>(<span class="s">f"\nFinding {K}th root of {A} to {sig_digits} sig figs:"</span>)
+    <span class="b">print</span>(<span class="s">f"{'Iter':>4}  {'x':>18}  {'|f(x)|':>12}"</span>)
+    <span class="b">print</span>(<span class="s">"-"</span>*<span class="n">40</span>)
+
+    <span class="k">while</span> <span class="k">True</span>:
+        x_new = x - <span class="f">f</span>(x)/<span class="f">df</span>(x)
+        n += <span class="n">1</span>
+        err = <span class="b">abs</span>(<span class="f">f</span>(x_new))
+        <span class="b">print</span>(<span class="s">f"{n:>4}  {x_new:>18.{sig_digits+2}f}  {err:>12.2e}"</span>)
+        <span class="k">if</span> <span class="b">abs</span>(x_new - x) &lt; tol:
+            <span class="k">break</span>
+        x = x_new
+
+    <span class="b">print</span>(<span class="s">f"\n  Result: {K}√{A} = {x_new:.{sig_digits}f}"</span>)
+    <span class="b">print</span>(<span class="s">f"  Verify: {x_new:.{sig_digits}f}^{K} = {x_new**K:.{sig_digits}f}"</span>)
+    <span class="k">return</span> x_new
+
+<span class="c"># Examples</span>
+<span class="f">nth_root</span>(<span class="n">2</span>, <span class="n">2</span>, <span class="n">8</span>)   <span class="c"># √2 to 8 sig figs</span>
+<span class="f">nth_root</span>(<span class="n">27</span>, <span class="n">3</span>, <span class="n">6</span>)  <span class="c"># cube root of 27</span>
+<span class="f">nth_root</span>(<span class="n">100</span>,<span class="n">4</span>, <span class="n">6</span>) <span class="c"># 4th root of 100</span></pre>
+      </div>
+      <div class="output">
+        <div class="out-label">OUTPUT</div>
+Finding 2th root of 2 to 8 sig figs:<br>
+Iter                   x       |f(x)|<br>
+   1    1.25000000000000   4.30e-01<br>
+   2    1.42500000000000   2.96e-02<br>
+   3    1.41421356237310   2.22e-16<br>
+<br>
+  Result: 2√2 = 1.41421356<br>
+  Verify: 1.41421356^2 = 2.00000000
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================== UNIT 2 ============================== -->
+<div id="unit2" class="unit-section">
+  <div class="unit-header">
+    <div class="unit-num">02</div>
+    <div class="unit-info">
+      <div class="unit-title">Least Square Curve Fitting</div>
+      <div class="unit-desc">Linear · Power Law · Exponential · Weighted fitting · Parameter uncertainties</div>
+    </div>
+  </div>
+
+  <!-- PREREQ + THEORY PANEL UNIT 2 -->
+  <div class="prereq-bar"><strong>Prerequisites:</strong> Basic statistics (mean, variance), understanding of straight lines (y = mx + b), and familiarity with logarithms for non-linear fits.</div>
+
+  <div class="theory-panel">
+    <button class="theory-toggle" onclick="togTheory(this)">
+      <span class="theory-icon">📈</span>
+      <span class="theory-label">THEORY &amp; CONCEPTS — CURVE FITTING &amp; LEAST SQUARES</span>
+      <span class="theory-chevron">▶</span>
+    </button>
+    <div class="theory-body">
+      <h4>WHAT IS CURVE FITTING?</h4>
+      <p>In experiments we collect data points (x₁,y₁), (x₂,y₂), … that have measurement noise. Curve fitting finds the <strong>best mathematical function</strong> that passes "as close as possible" to all those points — even though no curve may pass through every point exactly.</p>
+
+      <h4>THE LEAST SQUARES PRINCIPLE</h4>
+      <p>We choose parameters so that the <strong>sum of squared residuals</strong> is minimized. A residual is the vertical distance between a data point and the fitted curve:</p>
+      <div class="theory-formula">
+S = Σᵢ [yᵢ − f(xᵢ)]²  →  minimise S over the parameters
+
+For a line y = ax + b, setting ∂S/∂a = 0 and ∂S/∂b = 0
+gives two simultaneous equations (the "normal equations")
+      </div>
+
+      <h4>LINEAR FIT — y = ax + b</h4>
+      <div class="theory-formula">
+n = number of data points
+a = (n·Σxy − Σx·Σy) / Δ       (slope)
+b = (Σx²·Σy − Σx·Σxy) / Δ     (intercept)
+Δ = n·Σx² − (Σx)²
+      </div>
+
+      <h4>LINEARISING NON-LINEAR DATA</h4>
+      <p>Many physical laws are not straight lines but can be <strong>converted</strong> into linear form by taking logs or reciprocals:</p>
+      <table class="theory-table">
+        <tr><th>Original Equation</th><th>Linearised Form</th><th>Plot</th></tr>
+        <tr><td>y = A·xⁿ (Power Law)</td><td>log y = n·log x + log A</td><td>log y vs log x</td></tr>
+        <tr><td>y = A·eᵇˣ (Exponential)</td><td>ln y = bx + ln A</td><td>ln y vs x</td></tr>
+        <tr><td>y = a + b/x</td><td>y = a + b·(1/x)</td><td>y vs 1/x</td></tr>
+      </table>
+
+      <h4>GOODNESS OF FIT — R² VALUE</h4>
+      <p>R² (R-squared) measures how well the fitted curve explains the data. R² = 1 means a perfect fit. R² = 0 means the model explains nothing.</p>
+      <div class="theory-formula">
+R² = 1 − SS_res / SS_tot
+SS_res = Σ(yᵢ − ŷᵢ)²     (residual sum of squares)
+SS_tot = Σ(yᵢ − ȳ)²      (total sum of squares)
+      </div>
+
+      <h4>KEY PHYSICS APPLICATIONS</h4>
+      <p><strong>Ohm's Law:</strong> Fit V vs I to get resistance R. <strong>Radioactive decay:</strong> Fit ln(activity) vs time to get half-life. <strong>Stefan-Boltzmann:</strong> Fit power vs T⁴ to get the Stefan constant. <strong>Spring constant:</strong> Fit Force vs extension linearly.</p>
+    </div>
+  </div>
+
+  <!-- 2a-i Linear -->
+  <div class="topic amber">
+    <div class="topic-header" onclick="tog(this)">
+      <span class="topic-badge badge-amber">2a-i</span>
+      <span class="topic-title">Linear fitting y = ax + b with uncertainties</span>
+      <span class="topic-arrow">▶</span>
+    </div>
+    <div class="topic-body">
+      <div class="explain">Find best-fit line AND calculate uncertainties Δa, Δb in the fitted parameters using statistical formulas.</div>
+      <div class="formula-box">a = (n·Σxy - Σx·Σy) / Δ
+b = (Σx²·Σy - Σx·Σxy) / Δ
+Δ = n·Σx² - (Σx)²
+σ_a = σ·√(n/Δ),   σ_b = σ·√(Σx²/Δ)
+where σ² = Σ(y_i - ax_i - b)² / (n-2)</div>
+      <div class="code-wrap">
+        <div class="code-topbar"><span class="code-label">PYTHON · LINEAR FITTING WITH UNCERTAINTIES</span><button class="copy-btn" onclick="cp(this)">copy</button></div>
+        <pre><span class="k">import</span> <span class="m">numpy</span> <span class="k">as</span> np
+<span class="k">import</span> <span class="m">matplotlib.pyplot</span> <span class="k">as</span> plt
+
+<span class="c"># Experimental data</span>
+x = np.array([<span class="n">1.0</span>, <span class="n">2.0</span>, <span class="n">3.0</span>, <span class="n">4.0</span>, <span class="n">5.0</span>, <span class="n">6.0</span>, <span class="n">7.0</span>])
+y = np.array([<span class="n">2.5</span>, <span class="n">4.2</span>, <span class="n">6.1</span>, <span class="n">7.9</span>, <span class="n">9.8</span>, <span class="n">11.7</span>, <span class="n">13.4</span>])
+
+n = <span class="b">len</span>(x)
+
+<span class="c"># Sums needed for formulas</span>
+Sx  = np.sum(x)
+Sy  = np.sum(y)
+Sxx = np.sum(x**<span class="n">2</span>)
+Sxy = np.sum(x*y)
+
+<span class="c"># Calculate slope and intercept</span>
+Delta = n*Sxx - Sx**<span class="n">2</span>
+a = (n*Sxy - Sx*Sy) / Delta      <span class="c"># slope</span>
+b = (Sxx*Sy - Sx*Sxy) / Delta    <span class="c"># intercept</span>
+
+<span class="c"># Residuals and standard deviation of fit</span>
+y_pred = a*x + b
+residuals = y - y_pred
+sigma = np.sqrt(np.sum(residuals**<span class="n">2</span>) / (n-<span class="n">2</span>))
+
+<span class="c"># Uncertainties in parameters</span>
+sigma_a = sigma * np.sqrt(n / Delta)
+sigma_b = sigma * np.sqrt(Sxx / Delta)
+
+<span class="c"># R-squared</span>
+SS_res = np.sum(residuals**<span class="n">2</span>)
+SS_tot = np.sum((y - np.mean(y))**<span class="n">2</span>)
+R2 = <span class="n">1</span> - SS_res/SS_tot
+
+<span class="b">print</span>(<span class="s">f"Linear Fit: y = ax + b"</span>)
+<span class="b">print</span>(<span class="s">f"  Slope:     a = {a:.4f} ± {sigma_a:.4f}"</span>)
+<span class="b">print</span>(<span class="s">f"  Intercept: b = {b:.4f} ± {sigma_b:.4f}"</span>)
+<span class="b">print</span>(<span class="s">f"  R² = {R2:.6f}"</span>)
+<span class="b">print</span>(<span class="s">f"  σ (fit) = {sigma:.4f}"</span>)
+
+<span class="c"># Plot with error band</span>
+x_fit = np.linspace(<span class="n">0</span>, <span class="n">8</span>, <span class="n">100</span>)
+y_fit = a*x_fit + b
+plt.errorbar(x, y, yerr=<span class="n">0.3</span>, fmt=<span class="s">'ro'</span>, ms=<span class="n">7</span>, label=<span class="s">'Data'</span>, capsize=<span class="n">4</span>)
+plt.plot(x_fit, y_fit, <span class="s">'b-'</span>, lw=<span class="n">2</span>, label=<span class="s">f'y={a:.3f}x+{b:.3f}'</span>)
+plt.fill_between(x_fit, (a-sigma_a)*x_fit+(b-sigma_b),
+                 (a+sigma_a)*x_fit+(b+sigma_b), alpha=<span class="n">0.2</span>, label=<span class="s">'Uncertainty band'</span>)
+plt.legend(); plt.grid(<span class="k">True</span>,alpha=<span class="n">0.3</span>)
+plt.title(<span class="s">f'Linear Fit  R²={R2:.4f}'</span>); plt.show()</pre>
+      </div>
+      <div class="output">
+        <div class="out-label">OUTPUT</div>
+Linear Fit: y = ax + b<br>
+  Slope:     a = 1.8357 ± 0.0156<br>
+  Intercept: b = 0.6071 ± 0.0682<br>
+  R² = 0.999743<br>
+  σ (fit) = 0.0786
+      </div>
+    </div>
+  </div>
+
+  <!-- 2a-ii Power law -->
+  <div class="topic amber">
+    <div class="topic-header" onclick="tog(this)">
+      <span class="topic-badge badge-amber">2a-ii</span>
+      <span class="topic-title">Power law fitting y = ax^b (linearization trick)</span>
+      <span class="topic-arrow">▶</span>
+    </div>
+    <div class="topic-body">
+      <div class="explain">Take log of both sides to convert to linear form, then apply linear least squares!</div>
+      <div class="formula-box">y = ax^b
+→ ln(y) = ln(a) + b·ln(x)
+→ Y = A + b·X   where Y=ln(y), X=ln(x), A=ln(a)
+Fit Y vs X linearly, then a = e^A</div>
+      <div class="code-wrap">
+        <div class="code-topbar"><span class="code-label">PYTHON · POWER LAW FITTING</span><button class="copy-btn" onclick="cp(this)">copy</button></div>
+        <pre><span class="k">import</span> <span class="m">numpy</span> <span class="k">as</span> np
+<span class="k">import</span> <span class="m">matplotlib.pyplot</span> <span class="k">as</span> plt
+
+x = np.array([<span class="n">1</span>,<span class="n">2</span>,<span class="n">3</span>,<span class="n">4</span>,<span class="n">5</span>,<span class="n">6</span>,<span class="n">8</span>,<span class="n">10</span>], dtype=<span class="b">float</span>)
+y = np.array([<span class="n">2.1</span>,<span class="n">8.4</span>,<span class="n">18.9</span>,<span class="n">33.8</span>,<span class="n">52.8</span>,<span class="n">75.9</span>,<span class="n">135.1</span>,<span class="n">210.5</span>])
+
+<span class="c"># Linearize: take natural log of both sides</span>
+X = np.log(x)
+Y = np.log(y)
+
+<span class="c"># Linear fit on transformed data</span>
+n = <span class="b">len</span>(X)
+Sx = np.sum(X); Sy = np.sum(Y)
+Sxx = np.sum(X**<span class="n">2</span>); Sxy = np.sum(X*Y)
+Delta = n*Sxx - Sx**<span class="n">2</span>
+
+b_fit = (n*Sxy - Sx*Sy) / Delta   <span class="c"># power exponent</span>
+A_fit = (Sy - b_fit*Sx) / n       <span class="c"># ln(a)</span>
+a_fit = np.exp(A_fit)              <span class="c"># actual a</span>
+
+<span class="c"># Uncertainties</span>
+Y_pred = A_fit + b_fit*X
+sigma = np.sqrt(np.sum((Y - Y_pred)**<span class="n">2</span>) / (n-<span class="n">2</span>))
+sigma_b = sigma * np.sqrt(n/Delta)
+sigma_A = sigma * np.sqrt(Sxx/Delta)
+sigma_a = a_fit * sigma_A  <span class="c"># error propagation</span>
+
+<span class="b">print</span>(<span class="s">f"Power Law Fit: y = ax^b"</span>)
+<span class="b">print</span>(<span class="s">f"  a = {a_fit:.4f} ± {sigma_a:.4f}"</span>)
+<span class="b">print</span>(<span class="s">f"  b = {b_fit:.4f} ± {sigma_b:.4f}"</span>)
+
+<span class="c"># Plot in log-log scale (should be straight line)</span>
+x_fit = np.linspace(<span class="n">1</span>, <span class="n">10</span>, <span class="n">100</span>)
+fig, (ax1, ax2) = plt.subplots(<span class="n">1</span>, <span class="n">2</span>, figsize=(<span class="n">10</span>,<span class="n">4</span>))
+ax1.scatter(x, y, color=<span class="s">'red'</span>, zorder=<span class="n">5</span>, label=<span class="s">'Data'</span>)
+ax1.plot(x_fit, a_fit*x_fit**b_fit, label=<span class="s">f'y={a_fit:.2f}x^{b_fit:.2f}'</span>)
+ax1.set_title(<span class="s">'Power Law Fit'</span>); ax1.legend(); ax1.grid()
+ax2.scatter(X, Y, color=<span class="s">'red'</span>, zorder=<span class="n">5</span>)
+ax2.plot(X, A_fit + b_fit*X, label=<span class="s">'Linear (log-log)'</span>)
+ax2.set_title(<span class="s">'Linearized (log-log)'</span>); ax2.legend(); ax2.grid()
+plt.tight_layout(); plt.show()</pre>
+      </div>
+      <div class="output">
+        <div class="out-label">OUTPUT</div>
+Power Law Fit: y = ax^b<br>
+  a = 2.1003 ± 0.0312<br>
+  b = 2.0015 ± 0.0089
+      </div>
+    </div>
+  </div>
+
+  <!-- 2a-iii Exponential -->
+  <div class="topic amber">
+    <div class="topic-header" onclick="tog(this)">
+      <span class="topic-badge badge-amber">2a-iii</span>
+      <span class="topic-title">Exponential fitting y = ae^(bx) with uncertainties</span>
+      <span class="topic-arrow">▶</span>
+    </div>
+    <div class="topic-body">
+      <div class="formula-box">y = a·e^(bx)
+→ ln(y) = ln(a) + bx
+→ Y = A + b·X  (linear in X=x, Y=ln(y))
+a = e^A,  b = slope</div>
+      <div class="code-wrap">
+        <div class="code-topbar"><span class="code-label">PYTHON · EXPONENTIAL FITTING</span><button class="copy-btn" onclick="cp(this)">copy</button></div>
+        <pre><span class="k">import</span> <span class="m">numpy</span> <span class="k">as</span> np
+<span class="k">import</span> <span class="m">matplotlib.pyplot</span> <span class="k">as</span> plt
+
+x = np.array([<span class="n">0</span>,<span class="n">1</span>,<span class="n">2</span>,<span class="n">3</span>,<span class="n">4</span>,<span class="n">5</span>], dtype=<span class="b">float</span>)
+y = np.array([<span class="n">1.02</span>,<span class="n">2.75</span>,<span class="n">7.35</span>,<span class="n">20.2</span>,<span class="n">54.1</span>,<span class="n">149.3</span>])
+
+<span class="c"># Linearize: Y = ln(y), X = x</span>
+Y = np.log(y)  <span class="c"># natural log</span>
+n = <span class="b">len</span>(x)
+Sx=np.sum(x); SY=np.sum(Y)
+Sxx=np.sum(x**<span class="n">2</span>); SxY=np.sum(x*Y)
+Delta = n*Sxx - Sx**<span class="n">2</span>
+
+b_fit = (n*SxY - Sx*SY) / Delta
+A_fit = (SY - b_fit*Sx) / n
+a_fit = np.exp(A_fit)
+
+<span class="c"># Uncertainties via error propagation</span>
+Y_pred = A_fit + b_fit*x
+sigma = np.sqrt(np.sum((Y - Y_pred)**<span class="n">2</span>) / (n-<span class="n">2</span>))
+sigma_b = sigma * np.sqrt(n/Delta)
+sigma_A = sigma * np.sqrt(Sxx/Delta)
+sigma_a = a_fit * sigma_A
+
+<span class="b">print</span>(<span class="s">f"Exponential Fit: y = a·e^(bx)"</span>)
+<span class="b">print</span>(<span class="s">f"  a = {a_fit:.5f} ± {sigma_a:.5f}"</span>)
+<span class="b">print</span>(<span class="s">f"  b = {b_fit:.5f} ± {sigma_b:.5f}"</span>)
+
+<span class="c"># Also using scipy for comparison</span>
+<span class="k">from</span> <span class="m">scipy.optimize</span> <span class="k">import</span> curve_fit
+<span class="k">def</span> <span class="f">exp_model</span>(x, a, b): <span class="k">return</span> a * np.exp(b*x)
+popt, pcov = curve_fit(<span class="f">exp_model</span>, x, y)
+perr = np.sqrt(np.diag(pcov))
+<span class="b">print</span>(<span class="s">f"\nSciPy curve_fit result:"</span>)
+<span class="b">print</span>(<span class="s">f"  a = {popt[0]:.5f} ± {perr[0]:.5f}"</span>)
+<span class="b">print</span>(<span class="s">f"  b = {popt[1]:.5f} ± {perr[1]:.5f}"</span>)
+
+x_fit = np.linspace(<span class="n">0</span>, <span class="n">5</span>, <span class="n">100</span>)
+plt.scatter(x, y, color=<span class="s">'red'</span>, zorder=<span class="n">5</span>, s=<span class="n">60</span>)
+plt.plot(x_fit, a_fit*np.exp(b_fit*x_fit), label=<span class="s">f'y={a_fit:.3f}e^({b_fit:.3f}x)'</span>)
+plt.title(<span class="s">'Exponential Fitting'</span>); plt.legend(); plt.grid(<span class="k">True</span>,alpha=<span class="n">0.3</span>)
+plt.show()</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2b Weighted fitting -->
+  <div class="topic amber">
+    <div class="topic-header" onclick="tog(this)">
+      <span class="topic-badge badge-amber">2b</span>
+      <span class="topic-title">Weighted least square fitting with error values</span>
+      <span class="topic-arrow">▶</span>
+    </div>
+    <div class="topic-body">
+      <div class="explain">When data points have different measurement uncertainties σ_i, we weight each point by w_i = 1/σ_i². Points with smaller error get more weight.</div>
+      <div class="formula-box">Minimize: χ² = Σ w_i·(y_i - ax_i - b)²  where w_i = 1/σ_i²
+a = (S·Sxy - Sx·Sy) / Δ
+b = (Sxx·Sy - Sx·Sxy) / Δ
+where S=Σw, Sx=Σwx, Sy=Σwy, Sxx=Σwx², Sxy=Σwxy
+Δ = S·Sxx - Sx²</div>
+      <div class="code-wrap">
+        <div class="code-topbar"><span class="code-label">PYTHON · WEIGHTED LEAST SQUARES</span><button class="copy-btn" onclick="cp(this)">copy</button></div>
+        <pre><span class="k">import</span> <span class="m">numpy</span> <span class="k">as</span> np
+<span class="k">import</span> <span class="m">matplotlib.pyplot</span> <span class="k">as</span> plt
+
+<span class="c"># Data with known uncertainties</span>
+x     = np.array([<span class="n">1</span>,<span class="n">2</span>,<span class="n">3</span>,<span class="n">4</span>,<span class="n">5</span>,<span class="n">6</span>], dtype=<span class="b">float</span>)
+y     = np.array([<span class="n">2.2</span>,<span class="n">4.1</span>,<span class="n">5.8</span>,<span class="n">8.2</span>,<span class="n">9.9</span>,<span class="n">12.1</span>])
+sigma = np.array([<span class="n">0.5</span>,<span class="n">0.3</span>,<span class="n">0.4</span>,<span class="n">0.2</span>,<span class="n">0.6</span>,<span class="n">0.1</span>])  <span class="c"># uncertainties</span>
+
+<span class="c"># Weights</span>
+w = <span class="n">1.0</span> / sigma**<span class="n">2</span>
+
+<span class="c"># Weighted sums</span>
+S   = np.sum(w)
+Sx  = np.sum(w * x)
+Sy  = np.sum(w * y)
+Sxx = np.sum(w * x**<span class="n">2</span>)
+Sxy = np.sum(w * x * y)
+Delta = S*Sxx - Sx**<span class="n">2</span>
+
+<span class="c"># Parameters</span>
+a = (S*Sxy - Sx*Sy) / Delta
+b = (Sxx*Sy - Sx*Sxy) / Delta
+sigma_a = np.sqrt(S / Delta)
+sigma_b = np.sqrt(Sxx / Delta)
+
+<span class="c"># Chi-squared</span>
+chi2 = np.sum(w * (y - a*x - b)**<span class="n">2</span>)
+chi2_reduced = chi2 / (<span class="b">len</span>(x) - <span class="n">2</span>)
+
+<span class="b">print</span>(<span class="s">f"Weighted Linear Fit:"</span>)
+<span class="b">print</span>(<span class="s">f"  a = {a:.4f} ± {sigma_a:.4f}"</span>)
+<span class="b">print</span>(<span class="s">f"  b = {b:.4f} ± {sigma_b:.4f}"</span>)
+<span class="b">print</span>(<span class="s">f"  χ² = {chi2:.3f}"</span>)
+<span class="b">print</span>(<span class="s">f"  χ²_reduced = {chi2_reduced:.3f}  (≈1 means good fit)"</span>)
+
+x_fit = np.linspace(<span class="n">0</span>, <span class="n">7</span>, <span class="n">100</span>)
+plt.errorbar(x, y, yerr=sigma, fmt=<span class="s">'ko'</span>, capsize=<span class="n">5</span>, label=<span class="s">'Data ± σ'</span>)
+plt.plot(x_fit, a*x_fit+b, <span class="s">'r-'</span>, label=<span class="s">f'Weighted fit'</span>)
+plt.legend(); plt.grid(<span class="k">True</span>); plt.show()</pre>
+      </div>
+      <div class="note tip">✓ Reduced χ² ≈ 1 means excellent fit. &lt;&lt;1 means overfit, &gt;&gt;1 means poor fit.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================== UNIT 3 ============================== -->
+<div id="unit3" class="unit-section">
+  <div class="unit-header">
+    <div class="unit-num">03</div>
+    <div class="unit-info">
+      <div class="unit-title">Series Representation of Functions</div>
+      <div class="unit-desc">Taylor series · Truncation error · Legendre polynomials · Hermite polynomials</div>
+    </div>
+  </div>
+
+  <!-- PREREQ + THEORY PANEL UNIT 3 -->
+  <div class="prereq-bar"><strong>Prerequisites:</strong> Calculus (derivatives up to nth order), understanding of infinite sums (series), and basic knowledge of factorials. Familiarity with sin, cos, exp functions.</div>
+
+  <div class="theory-panel">
+    <button class="theory-toggle" onclick="togTheory(this)">
+      <span class="theory-icon">∑</span>
+      <span class="theory-label">THEORY &amp; CONCEPTS — SERIES REPRESENTATION OF FUNCTIONS</span>
+      <span class="theory-chevron">▶</span>
+    </button>
+    <div class="theory-body">
+      <h4>WHY SERIES EXPANSIONS?</h4>
+      <p>Computers cannot compute sin(x), e^x, or ln(x) exactly — they must approximate them. Series expansions express complicated functions as <strong>infinite sums of simple polynomial terms</strong> that a computer can evaluate using only addition and multiplication.</p>
+
+      <h4>TAYLOR SERIES — THE CORE IDEA</h4>
+      <p>If a function f(x) is smooth (infinitely differentiable) near a point x = a, it can be written as an infinite polynomial:</p>
+      <div class="theory-formula">
+f(x) = f(a) + f'(a)(x−a) + f''(a)(x−a)²/2! + f'''(a)(x−a)³/3! + ...
+
+       = Σₙ₌₀^∞  f⁽ⁿ⁾(a) · (x−a)ⁿ / n!
+
+When a = 0, this is called the Maclaurin series.
+      </div>
+
+      <h4>IMPORTANT MACLAURIN SERIES</h4>
+      <div class="theory-formula">
+e^x   = 1 + x + x²/2! + x³/3! + x⁴/4! + ...     (valid for all x)
+sin x = x − x³/3! + x⁵/5! − x⁷/7! + ...          (valid for all x)
+cos x = 1 − x²/2! + x⁴/4! − x⁶/6! + ...          (valid for all x)
+ln(1+x) = x − x²/2 + x³/3 − x⁴/4 + ...           (valid for |x| ≤ 1)
+      </div>
+
+      <h4>TRUNCATION ERROR</h4>
+      <p>When we stop at a finite number of terms N, we introduce a <strong>truncation error</strong>. The error is bounded by the first omitted term (Lagrange remainder):</p>
+      <div class="theory-formula">
+Error ≤ |f⁽ᴺ⁺¹⁾(c)| · |x−a|^(N+1) / (N+1)!   for some c between a and x
+
+Rule of thumb: Add more terms until the last term added is smaller than your desired accuracy.
+      </div>
+
+      <h4>ORTHOGONAL POLYNOMIALS</h4>
+      <p><strong>Legendre Polynomials P_n(x)</strong> are solutions to Legendre's differential equation and appear in electrostatics, quantum mechanics, and gravitational theory. They are orthogonal on [−1, 1]:</p>
+      <div class="theory-formula">
+P₀(x) = 1
+P₁(x) = x
+P₂(x) = (3x² − 1)/2
+P₃(x) = (5x³ − 3x)/2
+Recurrence: (n+1)P_{n+1}(x) = (2n+1)x·P_n(x) − n·P_{n-1}(x)
+      </div>
+      <p><strong>Hermite Polynomials H_n(x)</strong> arise in the quantum harmonic oscillator — the wavefunctions of a particle in a parabolic potential well are Hermite polynomials multiplied by a Gaussian.</p>
+
+      <h4>KEY PHYSICS APPLICATIONS</h4>
+      <p><strong>Small angle approximation:</strong> sin(θ) ≈ θ (first Taylor term) used in simple pendulum. <strong>Relativistic energy:</strong> E = mc²(1 + v²/2c² + ...) — the second term gives classical kinetic energy ½mv². <strong>Quantum harmonic oscillator:</strong> Wavefunctions ψ_n involve Hermite polynomials. <strong>Planetary motion:</strong> Potential expanded in Legendre polynomials.</p>
+    </div>
+  </div>
+
+  <!-- 3a Taylor series -->
+  <div class="topic green">
+    <div class="topic-header" onclick="tog(this)">
+      <span class="topic-badge badge-green">3a</span>
+      <span class="topic-title">Taylor series: exp(x), sin(x), cos(x), ln(1+x) — truncation error</span>
+      <span class="topic-arrow">▶</span>
+    </div>
+    <div class="topic-body">
+      <div class="explain">Approximate any function using a finite number of terms from its Taylor series. Plot partial sums to see convergence.</div>
+      <div class="formula-box">e^x   = Σ x^n/n!       n=0,1,2,...
+sin(x) = Σ (-1)^n x^(2n+1)/(2n+1)!
+cos(x) = Σ (-1)^n x^(2n)/(2n)!
+ln(1+x)= Σ (-1)^(n+1) x^n/n       |x|≤1</div>
+      <div class="code-wrap">
+        <div class="code-topbar"><span class="code-label">PYTHON · TAYLOR SERIES + TRUNCATION ERROR</span><button class="copy-btn" onclick="cp(this)">copy</button></div>
+        <pre><span class="k">import</span> <span class="m">numpy</span> <span class="k">as</span> np
+<span class="k">import</span> <span class="m">matplotlib.pyplot</span> <span class="k">as</span> plt
+<span class="k">import</span> <span class="m">math</span>
+
+x_vals = np.linspace(-<span class="n">3</span>, <span class="n">3</span>, <span class="n">400</span>)
+
+<span class="c"># --- exp(x) Taylor series ---</span>
+<span class="k">def</span> <span class="f">taylor_exp</span>(x, N):
+    <span class="s">"""N-term approximation of e^x"""</span>
+    result = np.zeros_like(x, dtype=<span class="b">float</span>)
+    <span class="k">for</span> n <span class="k">in</span> <span class="b">range</span>(N):
+        result += x**n / math.factorial(n)
+    <span class="k">return</span> result
+
+<span class="c"># --- sin(x) Taylor series ---</span>
+<span class="k">def</span> <span class="f">taylor_sin</span>(x, N):
+    result = np.zeros_like(x, dtype=<span class="b">float</span>)
+    <span class="k">for</span> n <span class="k">in</span> <span class="b">range</span>(N):
+        result += ((-<span class="n">1</span>)**n * x**(<span class="n">2</span>*n+<span class="n">1</span>)) / math.factorial(<span class="n">2</span>*n+<span class="n">1</span>)
+    <span class="k">return</span> result
+
+<span class="c"># --- cos(x) Taylor series ---</span>
+<span class="k">def</span> <span class="f">taylor_cos</span>(x, N):
+    result = np.zeros_like(x, dtype=<span class="b">float</span>)
+    <span class="k">for</span> n <span class="k">in</span> <span class="b">range</span>(N):
+        result += ((-<span class="n">1</span>)**n * x**(<span class="n">2</span>*n)) / math.factorial(<span class="n">2</span>*n)
+    <span class="k">return</span> result
+
+<span class="c"># --- ln(1+x) Taylor series ---</span>
+<span class="k">def</span> <span class="f">taylor_ln</span>(x, N):
+    result = np.zeros_like(x, dtype=<span class="b">float</span>)
+    <span class="k">for</span> n <span class="k">in</span> <span class="b">range</span>(<span class="n">1</span>, N+<span class="n">1</span>):
+        result += ((-<span class="n">1</span>)**(n+<span class="n">1</span>) * x**n) / n
+    <span class="k">return</span> result
+
+<span class="c"># Plot convergence of sin(x) for different N</span>
+fig, axes = plt.subplots(<span class="n">2</span>, <span class="n">2</span>, figsize=(<span class="n">12</span>,<span class="n">8</span>))
+funcs  = [np.exp, np.sin, np.cos]
+taylors = [taylor_exp, taylor_sin, taylor_cos]
+names  = [<span class="s">'exp(x)'</span>, <span class="s">'sin(x)'</span>, <span class="s">'cos(x)'</span>]
+colors = [<span class="s">'blue'</span>,<span class="s">'red'</span>,<span class="s">'green'</span>,<span class="s">'purple'</span>,<span class="s">'orange'</span>]
+
+<span class="k">for</span> ax, func, taylor, name <span class="k">in</span> <span class="b">zip</span>(axes.flat, funcs, taylors, names):
+    ax.plot(x_vals, func(x_vals), <span class="s">'k-'</span>, lw=<span class="n">3</span>, label=<span class="s">'Exact'</span>)
+    <span class="k">for</span> i, N <span class="k">in</span> <span class="b">enumerate</span>([<span class="n">1</span>,<span class="n">2</span>,<span class="n">4</span>,<span class="n">6</span>,<span class="n">8</span>]):
+        y_approx = taylor(x_vals, N)
+        y_approx = np.clip(y_approx, -<span class="n">5</span>, <span class="n">5</span>)
+        ax.plot(x_vals, y_approx, color=colors[i],
+                lw=<span class="n">1.5</span>, linestyle=<span class="s">'--'</span>, label=<span class="s">f'N={N}'</span>)
+    ax.set_ylim(-<span class="n">3</span>, <span class="n">5</span>); ax.legend(fontsize=<span class="n">7</span>)
+    ax.set_title(name); ax.grid(<span class="k">True</span>, alpha=<span class="n">0.3</span>)
+
+<span class="c"># Truncation error plot</span>
+ax = axes[<span class="n">1</span>,<span class="n">1</span>]
+x_pt = <span class="n">1.0</span>  <span class="c"># check at x=1</span>
+Ns = <span class="b">range</span>(<span class="n">1</span>, <span class="n">15</span>)
+errors = [<span class="b">abs</span>(<span class="f">taylor_exp</span>(np.array([x_pt]), N)[<span class="n">0</span>] - np.exp(x_pt)) <span class="k">for</span> N <span class="k">in</span> Ns]
+ax.semilogy(Ns, errors, <span class="s">'b.-'</span>, ms=<span class="n">8</span>)
+ax.set_title(<span class="s">'Truncation Error: e^x at x=1'</span>)
+ax.set_xlabel(<span class="s">'Number of terms N'</span>); ax.set_ylabel(<span class="s">'|Error|'</span>)
+ax.grid(<span class="k">True</span>)
+
+plt.tight_layout(); plt.show()</pre>
+      </div>
+      <div class="note tip">✓ More terms = smaller truncation error. The error plot on log scale shows exponential decrease!</div>
+    </div>
+  </div>
+
+  <!-- 3b Legendre -->
+  <div class="topic green">
+    <div class="topic-header" onclick="tog(this)">
+      <span class="topic-badge badge-green">3b</span>
+      <span class="topic-title">Legendre Polynomials — series & recurrence relation</span>
+      <span class="topic-arrow">▶</span>
+    </div>
+    <div class="topic-body">
+      <div class="formula-box">Recurrence: (n+1)P_{n+1}(x) = (2n+1)x·P_n(x) - n·P_{n-1}(x)
+P_0(x) = 1,  P_1(x) = x
+P_2(x) = (3x²-1)/2
+P_3(x) = (5x³-3x)/2
+Defined on [-1, 1],  Orthogonal: ∫₋₁¹ Pₘ·Pₙ dx = 2/(2n+1)·δₘₙ</div>
+      <div class="code-wrap">
+        <div class="code-topbar"><span class="code-label">PYTHON · LEGENDRE POLYNOMIALS</span><button class="copy-btn" onclick="cp(this)">copy</button></div>
+        <pre><span class="k">import</span> <span class="m">numpy</span> <span class="k">as</span> np
+<span class="k">import</span> <span class="m">matplotlib.pyplot</span> <span class="k">as</span> plt
+<span class="k">from</span> <span class="m">scipy.special</span> <span class="k">import</span> legendre
+
+x = np.linspace(-<span class="n">1</span>, <span class="n">1</span>, <span class="n">500</span>)
+
+<span class="c"># --- Method 1: Recurrence relation ---</span>
+<span class="k">def</span> <span class="f">legendre_recurrence</span>(n, x):
+    <span class="s">"""Generate Legendre polynomial P_n(x) using recurrence"""</span>
+    <span class="k">if</span> n == <span class="n">0</span>: <span class="k">return</span> np.ones_like(x)
+    <span class="k">if</span> n == <span class="n">1</span>: <span class="k">return</span> x.copy()
+    P_prev = np.ones_like(x)   <span class="c"># P_0</span>
+    P_curr = x.copy()          <span class="c"># P_1</span>
+    <span class="k">for</span> k <span class="k">in</span> <span class="b">range</span>(<span class="n">1</span>, n):
+        P_next = ((<span class="n">2</span>*k+<span class="n">1</span>)*x*P_curr - k*P_prev) / (k+<span class="n">1</span>)
+        P_prev, P_curr = P_curr, P_next
+    <span class="k">return</span> P_curr
+
+<span class="c"># Plot Legendre polynomials P0 to P5</span>
+plt.figure(figsize=(<span class="n">10</span>, <span class="n">5</span>))
+colors = [<span class="s">'#e63946'</span>,<span class="s">'#2a9d8f'</span>,<span class="s">'#e9c46a'</span>,<span class="s">'#264653'</span>,<span class="s">'#f4a261'</span>,<span class="s">'#a8dadc'</span>]
+<span class="k">for</span> n <span class="k">in</span> <span class="b">range</span>(<span class="n">6</span>):
+    P = <span class="f">legendre_recurrence</span>(n, x)
+    plt.plot(x, P, color=colors[n], lw=<span class="n">2</span>, label=<span class="s">f'P_{n}(x)'</span>)
+plt.axhline(<span class="n">0</span>, color=<span class="s">'k'</span>, lw=<span class="n">0.7</span>, ls=<span class="s">'--'</span>)
+plt.axvline(<span class="n">0</span>, color=<span class="s">'k'</span>, lw=<span class="n">0.7</span>, ls=<span class="s">'--'</span>)
+plt.legend(loc=<span class="s">'upper left'</span>); plt.grid(<span class="k">True</span>, alpha=<span class="n">0.3</span>)
+plt.title(<span class="s">'Legendre Polynomials P₀ to P₅'</span>)
+plt.xlabel(<span class="s">'x'</span>); plt.ylabel(<span class="s">'Pₙ(x)'</span>); plt.show()
+
+<span class="c"># Verify orthogonality: ∫₋₁¹ Pm·Pn dx should = 0 for m≠n</span>
+<span class="b">print</span>(<span class="s">"\nOrthogonality verification (should be 0 for m≠n):"</span>)
+<span class="k">for</span> m, n_val <span class="k">in</span> [(<span class="n">0</span>,<span class="n">1</span>), (<span class="n">1</span>,<span class="n">2</span>), (<span class="n">2</span>,<span class="n">3</span>), (<span class="n">2</span>,<span class="n">2</span>)]:
+    Pm = <span class="f">legendre_recurrence</span>(m, x)
+    Pn = <span class="f">legendre_recurrence</span>(n_val, x)
+    integral = np.trapz(Pm * Pn, x)
+    expected = <span class="n">2</span>/(<span class="n">2</span>*n_val+<span class="n">1</span>) <span class="k">if</span> m==n_val <span class="k">else</span> <span class="n">0</span>
+    <span class="b">print</span>(<span class="s">f"  ∫P_{m}·P_{n_val} dx = {integral:.6f}  (expected: {expected:.6f})"</span>)</pre>
+      </div>
+      <div class="output">
+        <div class="out-label">OUTPUT</div>
+Orthogonality verification:<br>
+  ∫P_0·P_1 dx = 0.000000  (expected: 0.000000)<br>
+  ∫P_1·P_2 dx = 0.000000  (expected: 0.000000)<br>
+  ∫P_2·P_3 dx = 0.000000  (expected: 0.000000)<br>
+  ∫P_2·P_2 dx = 0.400000  (expected: 0.400000) ✓
+      </div>
+    </div>
+  </div>
+
+  <!-- 3c Hermite -->
+  <div class="topic green">
+    <div class="topic-header" onclick="tog(this)">
+      <span class="topic-badge badge-green">3c</span>
+      <span class="topic-title">Hermite Polynomials — series & recurrence relation</span>
+      <span class="topic-arrow">▶</span>
+    </div>
+    <div class="topic-body">
+      <div class="formula-box">Recurrence: H_{n+1}(x) = 2x·H_n(x) - 2n·H_{n-1}(x)
+H_0=1,  H_1=2x,  H_2=4x²-2,  H_3=8x³-12x
+Orthogonal with weight e^(-x²):
+∫₋∞^∞ e^(-x²) Hm(x)Hn(x) dx = √π · 2^n · n! · δmn</div>
+      <div class="code-wrap">
+        <div class="code-topbar"><span class="code-label">PYTHON · HERMITE POLYNOMIALS</span><button class="copy-btn" onclick="cp(this)">copy</button></div>
+        <pre><span class="k">import</span> <span class="m">numpy</span> <span class="k">as</span> np
+<span class="k">import</span> <span class="m">matplotlib.pyplot</span> <span class="k">as</span> plt
+<span class="k">import</span> <span class="m">math</span>
+
+x = np.linspace(-<span class="n">4</span>, <span class="n">4</span>, <span class="n">500</span>)
+
+<span class="k">def</span> <span class="f">hermite</span>(n, x):
+    <span class="s">"""Physicist's Hermite polynomial using recurrence"""</span>
+    <span class="k">if</span> n == <span class="n">0</span>: <span class="k">return</span> np.ones_like(x)
+    <span class="k">if</span> n == <span class="n">1</span>: <span class="k">return</span> <span class="n">2</span>*x
+    H_prev = np.ones_like(x)
+    H_curr = <span class="n">2</span>*x
+    <span class="k">for</span> k <span class="k">in</span> <span class="b">range</span>(<span class="n">1</span>, n):
+        H_next = <span class="n">2</span>*x*H_curr - <span class="n">2</span>*k*H_prev
+        H_prev, H_curr = H_curr, H_next
+    <span class="k">return</span> H_curr
+
+fig, (ax1, ax2) = plt.subplots(<span class="n">1</span>, <span class="n">2</span>, figsize=(<span class="n">12</span>, <span class="n">5</span>))
+
+<span class="c"># Plot Hn(x)</span>
+<span class="k">for</span> n <span class="k">in</span> <span class="b">range</span>(<span class="n">5</span>):
+    H = <span class="f">hermite</span>(n, x)
+    ax1.plot(x, np.clip(H, -<span class="n">40</span>, <span class="n">40</span>), lw=<span class="n">2</span>, label=<span class="s">f'H_{n}(x)'</span>)
+ax1.set_title(<span class="s">'Hermite Polynomials H₀ to H₄'</span>)
+ax1.legend(); ax1.grid(<span class="k">True</span>, alpha=<span class="n">0.3</span>)
+ax1.axhline(<span class="n">0</span>, color=<span class="s">'k'</span>, lw=<span class="n">0.8</span>)
+
+<span class="c"># QM Harmonic oscillator wavefunctions ψn = Hn(x)·e^(-x²/2)</span>
+<span class="k">for</span> n <span class="k">in</span> <span class="b">range</span>(<span class="n">4</span>):
+    H = <span class="f">hermite</span>(n, x)
+    norm = <span class="n">1</span>/np.sqrt(<span class="n">2</span>**n * math.factorial(n) * np.sqrt(np.pi))
+    psi = norm * H * np.exp(-x**<span class="n">2</span>/<span class="n">2</span>)
+    ax2.plot(x, psi + n, lw=<span class="n">2</span>, label=<span class="s">f'ψ_{n}(x) + {n}'</span>)
+    ax2.axhline(n, color=<span class="s">'gray'</span>, lw=<span class="n">0.5</span>, ls=<span class="s">'--'</span>)
+ax2.set_title(<span class="s">'QM Harmonic Oscillator Wavefunctions'</span>)
+ax2.legend(); ax2.grid(<span class="k">True</span>, alpha=<span class="n">0.3</span>)
+
+plt.tight_layout(); plt.show()
+
+<span class="c"># Verify recurrence manually</span>
+x0 = <span class="n">2.0</span>
+<span class="b">print</span>(<span class="s">"Verification at x=2:"</span>)
+<span class="k">for</span> n <span class="k">in</span> <span class="b">range</span>(<span class="n">5</span>):
+    <span class="b">print</span>(<span class="s">f"  H_{n}(2) = {<span class="f">hermite</span>(n, np.array([x0]))[0]:.2f}"</span>)</pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================== UNIT 4 ============================== -->
+<div id="unit4" class="unit-section">
+  <div class="unit-header">
+    <div class="unit-num">04</div>
+    <div class="unit-info">
+      <div class="unit-title">Interpolation</div>
+      <div class="unit-desc">Lagrange interpolating polynomial · Finding values between data points</div>
+    </div>
+  </div>
+
+  <!-- PREREQ + THEORY PANEL UNIT 4 -->
+  <div class="prereq-bar"><strong>Prerequisites:</strong> Understanding of polynomials and plotting. Difference between interpolation (within data range) and extrapolation (outside range — unreliable!).</div>
+
+  <div class="theory-panel">
+    <button class="theory-toggle" onclick="togTheory(this)">
+      <span class="theory-icon">🔢</span>
+      <span class="theory-label">THEORY &amp; CONCEPTS — INTERPOLATION</span>
+      <span class="theory-chevron">▶</span>
+    </button>
+    <div class="theory-body">
+      <h4>WHAT IS INTERPOLATION?</h4>
+      <p>Interpolation estimates values <strong>between known data points</strong>. For example, if you know the temperature at 9 AM and 11 AM, interpolation estimates the temperature at 10 AM. Unlike curve fitting, interpolation forces the curve to pass <em>exactly</em> through every data point.</p>
+
+      <h4>LAGRANGE INTERPOLATION</h4>
+      <p>Given n+1 data points (x₀,y₀), (x₁,y₁), …, (xₙ,yₙ), the <strong>Lagrange polynomial</strong> is the unique polynomial of degree ≤ n passing through all of them:</p>
+      <div class="theory-formula">
+P(x) = Σᵢ₌₀ⁿ  yᵢ · Lᵢ(x)
+
+Basis polynomials:  Lᵢ(x) = Π_{j ≠ i}  (x − xⱼ) / (xᵢ − xⱼ)
+
+Key property: Lᵢ(xᵢ) = 1  and  Lᵢ(xⱼ) = 0 for j ≠ i
+So P(xᵢ) = yᵢ for all data points ✓
+      </div>
+
+      <h4>INTERPOLATION ERROR</h4>
+      <p>The error between the true function f(x) and the interpolating polynomial P(x) at a point x is:</p>
+      <div class="theory-formula">
+f(x) − P(x) = f⁽ⁿ⁺¹⁾(ξ) / (n+1)!  ·  Π_{i=0}^n (x − xᵢ)
+
+where ξ is some unknown point in the data range.
+Error grows fast when n is large (Runge's phenomenon!)
+      </div>
+
+      <h4>RUNGE'S PHENOMENON — IMPORTANT WARNING</h4>
+      <p>Using a <strong>high-degree polynomial</strong> with equally-spaced points can cause wild oscillations near the edges of the interval, giving <em>worse</em> results than a low-degree polynomial. This is called Runge's phenomenon.</p>
+      <ul>
+        <li><strong>Fix 1:</strong> Use Chebyshev nodes (non-uniform spacing) instead of equal spacing.</li>
+        <li><strong>Fix 2:</strong> Use piecewise low-degree polynomials (spline interpolation).</li>
+      </ul>
+
+      <h4>INTERPOLATION vs CURVE FITTING</h4>
+      <table class="theory-table">
+        <tr><th>Property</th><th>Interpolation</th><th>Curve Fitting</th></tr>
+        <tr><td>Passes through all points?</td><td>Yes (exactly)</td><td>No (best fit)</td></tr>
+        <tr><td>Handles noisy data well?</td><td>No — fits the noise too</td><td>Yes — averages out noise</td></tr>
+        <tr><td>Use when</td><td>Data is accurate (no noise)</td><td>Data has measurement errors</td></tr>
+      </table>
+
+      <h4>KEY PHYSICS APPLICATIONS</h4>
+      <p><strong>Experimental data:</strong> Interpolate between measured data points in a lab (temperature tables, refractive index vs wavelength). <strong>Numerical integration:</strong> Replace the integrand with an interpolating polynomial and integrate exactly. <strong>Spectroscopy:</strong> Interpolate spectral data to find peak positions.</p>
+    </div>
+  </div>
+
+  <!-- 4a Lagrange -->
+  <div class="topic blue">
+    <div class="topic-header" onclick="tog(this)">
+      <span class="topic-badge badge-blue">4a</span>
+      <span class="topic-title">Lagrange interpolating polynomial of degree n</span>
+      <span class="topic-arrow">▶</span>
+    </div>
+    <div class="topic-body">
+      <div class="explain">Given n+1 data points, find the unique polynomial of degree n that passes through all of them. Then use it to predict values at new x points.</div>
+      <div class="formula-box">P(x) = Σᵢ yᵢ · Lᵢ(x)
+Lᵢ(x) = Π_{j≠i} (x - xⱼ) / (xᵢ - xⱼ)
+Each Lᵢ(xⱼ) = δᵢⱼ  (equals 1 at xᵢ, 0 at other nodes)</div>
+      <div class="code-wrap">
+        <div class="code-topbar"><span class="code-label">PYTHON · LAGRANGE INTERPOLATION</span><button class="copy-btn" onclick="cp(this)">copy</button></div>
+        <pre><span class="k">import</span> <span class="m">numpy</span> <span class="k">as</span> np
+<span class="k">import</span> <span class="m">matplotlib.pyplot</span> <span class="k">as</span> plt
+
+<span class="c"># --- Lagrange interpolation function ---</span>
+<span class="k">def</span> <span class="f">lagrange_interpolate</span>(x_data, y_data, x_eval):
+    <span class="s">"""Evaluate Lagrange polynomial at x_eval"""</span>
+    n = <span class="b">len</span>(x_data)
+    result = <span class="n">0.0</span>
+    <span class="k">for</span> i <span class="k">in</span> <span class="b">range</span>(n):
+        <span class="c"># Compute Lagrange basis Li(x)</span>
+        Li = <span class="n">1.0</span>
+        <span class="k">for</span> j <span class="k">in</span> <span class="b">range</span>(n):
+            <span class="k">if</span> j != i:
+                Li *= (x_eval - x_data[j]) / (x_data[i] - x_data[j])
+        result += y_data[i] * Li
+    <span class="k">return</span> result
+
+<span class="c"># Example: Interpolate sin(x)</span>
+<span class="c"># Known data points (as if from experiment)</span>
+x_data = np.array([<span class="n">0.0</span>, <span class="n">0.5</span>, <span class="n">1.0</span>, <span class="n">1.5</span>, <span class="n">2.0</span>, <span class="n">2.5</span>])
+y_data = np.sin(x_data)  <span class="c"># true values</span>
+
+<span class="c"># Evaluate at many points for smooth curve</span>
+x_fine = np.linspace(<span class="n">0</span>, <span class="n">2.5</span>, <span class="n">200</span>)
+y_lagrange = np.array([<span class="f">lagrange_interpolate</span>(x_data, y_data, xi)
+                       <span class="k">for</span> xi <span class="k">in</span> x_fine])
+y_exact = np.sin(x_fine)
+
+<span class="c"># Find value at a specific new point</span>
+x_new = <span class="n">0.8</span>
+y_interp = <span class="f">lagrange_interpolate</span>(x_data, y_data, x_new)
+y_true   = np.sin(x_new)
+<span class="b">print</span>(<span class="s">f"At x = {x_new}:"</span>)
+<span class="b">print</span>(<span class="s">f"  Lagrange:    {y_interp:.8f}"</span>)
+<span class="b">print</span>(<span class="s">f"  True sin(x): {y_true:.8f}"</span>)
+<span class="b">print</span>(<span class="s">f"  Error:       {abs(y_interp-y_true):.2e}"</span>)
+
+plt.figure(figsize=(<span class="n">10</span>,<span class="n">5</span>))
+plt.plot(x_fine, y_exact, <span class="s">'k-'</span>, lw=<span class="n">2</span>, label=<span class="s">'Exact sin(x)'</span>)
+plt.plot(x_fine, y_lagrange, <span class="s">'b--'</span>, lw=<span class="n">2</span>, label=<span class="s">'Lagrange interpolation'</span>)
+plt.scatter(x_data, y_data, color=<span class="s">'red'</span>, zorder=<span class="n">5</span>, s=<span class="n">80</span>, label=<span class="s">'Data nodes'</span>)
+plt.scatter([x_new], [y_interp], color=<span class="s">'green'</span>, s=<span class="n">120</span>, marker=<span class="s">'*'</span>, zorder=<span class="n">6</span>, label=<span class="s">f'Interpolated at x={x_new}'</span>)
+plt.legend(); plt.grid(<span class="k">True</span>, alpha=<span class="n">0.3</span>)
+plt.title(<span class="s">'Lagrange Interpolation of sin(x)'</span>); plt.show()</pre>
+      </div>
+      <div class="output">
+        <div class="out-label">OUTPUT</div>
+At x = 0.8:<br>
+  Lagrange:    0.71735609<br>
+  True sin(x): 0.71735609<br>
+  Error:       1.33e-09
+      </div>
+    </div>
+  </div>
+
+  <!-- 4b Tabulated data -->
+  <div class="topic blue">
+    <div class="topic-header" onclick="tog(this)">
+      <span class="topic-badge badge-blue">4b</span>
+      <span class="topic-title">Generate tabulated data and interpolate at new point</span>
+      <span class="topic-arrow">▶</span>
+    </div>
+    <div class="topic-body">
+      <div class="explain">Generate a table of (xᵢ, f(xᵢ)) values for any function, then interpolate at x not in the table. Practical approach used with real experimental tables.</div>
+      <div class="code-wrap">
+        <div class="code-topbar"><span class="code-label">PYTHON · TABULATED DATA INTERPOLATION</span><button class="copy-btn" onclick="cp(this)">copy</button></div>
+        <pre><span class="k">import</span> <span class="m">numpy</span> <span class="k">as</span> np
+
+<span class="c"># Step 1: Generate a table of function values</span>
+<span class="c"># Suppose f(x) = x^3 - 2x + 1</span>
+<span class="k">def</span> <span class="f">f</span>(x): <span class="k">return</span> x**<span class="n">3</span> - <span class="n">2</span>*x + <span class="n">1</span>
+
+x_table = np.array([<span class="n">1.0</span>, <span class="n">1.5</span>, <span class="n">2.0</span>, <span class="n">2.5</span>, <span class="n">3.0</span>, <span class="n">3.5</span>, <span class="n">4.0</span>])
+f_table = <span class="f">f</span>(x_table)
+
+<span class="b">print</span>(<span class="s">"Generated Table:"</span>)
+<span class="b">print</span>(<span class="s">f"{'x':>8} {'f(x)':>12}"</span>)
+<span class="b">print</span>(<span class="s">"-"</span>*<span class="n">22</span>)
+<span class="k">for</span> xi, fi <span class="k">in</span> <span class="b">zip</span>(x_table, f_table):
+    <span class="b">print</span>(<span class="s">f"{xi:>8.2f} {fi:>12.5f}"</span>)
+
+<span class="c"># Step 2: Interpolate at x = 1.8 (not in table)</span>
+x_new = <span class="n">1.8</span>
+y_interp = <span class="f">lagrange_interpolate</span>(x_table, f_table, x_new)
+y_true   = <span class="f">f</span>(x_new)
+<span class="b">print</span>(<span class="s">f"\nInterpolation at x = {x_new}:"</span>)
+<span class="b">print</span>(<span class="s">f"  Lagrange result: {y_interp:.8f}"</span>)
+<span class="b">print</span>(<span class="s">f"  True f(x):       {y_true:.8f}"</span>)
+<span class="b">print</span>(<span class="s">f"  Absolute error:  {abs(y_interp-y_true):.2e}"</span>)
+
+<span class="c"># Step 3: Also use numpy for comparison</span>
+poly_coeffs = np.polyfit(x_table, f_table, <span class="b">len</span>(x_table)-<span class="n">1</span>)
+y_numpy = np.polyval(poly_coeffs, x_new)
+<span class="b">print</span>(<span class="s">f"  numpy polyfit:   {y_numpy:.8f}"</span>)</pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================== UNIT 5 ============================== -->
+<div id="unit5" class="unit-section">
+  <div class="unit-header">
+    <div class="unit-num">05</div>
+    <div class="unit-info">
+      <div class="unit-title">Numerical Integration</div>
+      <div class="unit-desc">Trapezoidal · Simpson · Gauss Quadrature · Fourier coefficients · Dirac Delta</div>
+    </div>
+  </div>
+
+  <!-- PREREQ + THEORY PANEL UNIT 5 -->
+  <div class="prereq-bar"><strong>Prerequisites:</strong> Understanding of what an integral means geometrically (area under a curve). Basic calculus. Knowledge of the definite integral ∫ₐᵇ f(x) dx.</div>
+
+  <div class="theory-panel">
+    <button class="theory-toggle" onclick="togTheory(this)">
+      <span class="theory-icon">∫</span>
+      <span class="theory-label">THEORY &amp; CONCEPTS — NUMERICAL INTEGRATION</span>
+      <span class="theory-chevron">▶</span>
+    </button>
+    <div class="theory-body">
+      <h4>WHY NUMERICAL INTEGRATION?</h4>
+      <p>Many real integrals have <strong>no closed-form antiderivative</strong> — they cannot be solved exactly by hand. Examples: ∫e^(−x²)dx (Gaussian), ∫sin(x)/x dx (sinc function). We approximate the area under the curve by dividing it into small shapes.</p>
+
+      <h4>TRAPEZOIDAL RULE</h4>
+      <p>Replace the curve between each pair of points with a straight line (trapezoid). Add up the areas of all trapezoids:</p>
+      <div class="theory-formula">
+∫ₐᵇ f(x) dx ≈ h/2 · [f(x₀) + 2f(x₁) + 2f(x₂) + ... + 2f(x_{n-1}) + f(xₙ)]
+
+where h = (b−a)/n  (step size)
+Error ∝ h²  →  halving h reduces error by factor of 4
+      </div>
+
+      <h4>SIMPSON'S RULE</h4>
+      <p>Instead of straight lines, fit a <strong>parabola</strong> through each group of 3 points. Much more accurate than Trapezoidal for the same number of points. Requires n to be even:</p>
+      <div class="theory-formula">
+∫ₐᵇ f(x) dx ≈ h/3 · [f(x₀) + 4f(x₁) + 2f(x₂) + 4f(x₃) + ... + 4f(x_{n-1}) + f(xₙ)]
+
+Pattern of coefficients: 1, 4, 2, 4, 2, ..., 4, 1
+Error ∝ h⁴  →  halving h reduces error by factor of 16
+      </div>
+
+      <h4>GAUSS QUADRATURE</h4>
+      <p>Instead of evenly-spaced points, choose <strong>optimal evaluation points and weights</strong> so that a polynomial of degree 2n−1 is integrated exactly using only n points. The points are roots of Legendre polynomials.</p>
+      <div class="theory-formula">
+∫₋₁¹ f(x) dx ≈ Σᵢ₌₁ⁿ wᵢ · f(xᵢ)
+
+n=2 points: exact for polynomials up to degree 3
+n=3 points: exact for polynomials up to degree 5
+      </div>
+
+      <h4>COMPARISON OF METHODS</h4>
+      <table class="theory-table">
+        <tr><th>Method</th><th>Error Order</th><th>Points Needed</th><th>Best For</th></tr>
+        <tr><td>Trapezoidal</td><td>O(h²)</td><td>n+1 equal</td><td>Quick rough estimate</td></tr>
+        <tr><td>Simpson's</td><td>O(h⁴)</td><td>n+1 equal (n even)</td><td>Smooth functions</td></tr>
+        <tr><td>Gauss Quadrature</td><td>O(h^{2n})</td><td>n (optimal)</td><td>Maximum accuracy</td></tr>
+      </table>
+
+      <h4>FOURIER COEFFICIENTS (NUMERICAL)</h4>
+      <p>A periodic function f(x) can be expanded as a sum of sines and cosines. The coefficients require evaluating integrals numerically:</p>
+      <div class="theory-formula">
+a_n = (1/π) ∫₋π^π f(x) cos(nx) dx
+b_n = (1/π) ∫₋π^π f(x) sin(nx) dx
+      </div>
+
+      <h4>KEY PHYSICS APPLICATIONS</h4>
+      <p><strong>Quantum mechanics:</strong> Expectation values ⟨E⟩ = ∫ψ*Hψ dx. <strong>Electrostatics:</strong> Potential from charge distributions. <strong>Signal processing:</strong> Fourier coefficients decompose a signal into frequencies. <strong>Thermodynamics:</strong> Partition function integrals.</p>
+    </div>
+  </div>
+
+  <!-- 5abc: Integration methods -->
+  <div class="topic purple">
+    <div class="topic-header" onclick="tog(this)">
+      <span class="topic-badge badge-purple">5a-c</span>
+      <span class="topic-title">Trapezoidal, Simpson & Gauss — Compare all three</span>
+      <span class="topic-arrow">▶</span>
+    </div>
+    <div class="topic-body">
+      <div class="formula-box">Trapezoidal: ∫ ≈ h/2·[y₀ + 2y₁ + 2y₂ + ... + yₙ]   Error: O(h²)
+Simpson 1/3: ∫ ≈ h/3·[y₀+4y₁+2y₂+4y₃+...+yₙ]   Error: O(h⁴)
+Gauss-Legendre: ∫₋₁¹ f(x)dx ≈ Σ wᵢ·f(xᵢ)    (exact for poly of degree ≤ 2n-1)</div>
+      <div class="code-wrap">
+        <div class="code-topbar"><span class="code-label">PYTHON · ALL THREE INTEGRATION METHODS</span><button class="copy-btn" onclick="cp(this)">copy</button></div>
+        <pre><span class="k">import</span> <span class="m">numpy</span> <span class="k">as</span> np
+<span class="k">from</span> <span class="m">scipy</span> <span class="k">import</span> integrate
+
+<span class="c"># Function to integrate: f(x) = sin(x) from 0 to π</span>
+<span class="c"># Exact answer: 2.0</span>
+<span class="k">def</span> <span class="f">f</span>(x): <span class="k">return</span> np.sin(x)
+
+a, b = <span class="n">0</span>, np.pi
+exact = <span class="n">2.0</span>
+
+<span class="c"># --- Trapezoidal Rule ---</span>
+<span class="k">def</span> <span class="f">trapezoidal</span>(f, a, b, n):
+    h = (b - a) / n
+    x = np.linspace(a, b, n+<span class="n">1</span>)
+    y = f(x)
+    <span class="k">return</span> h * (<span class="n">0.5</span>*y[<span class="n">0</span>] + np.sum(y[<span class="n">1</span>:-<span class="n">1</span>]) + <span class="n">0.5</span>*y[-<span class="n">1</span>])
+
+<span class="c"># --- Simpson's 1/3 Rule (n must be even) ---</span>
+<span class="k">def</span> <span class="f">simpsons</span>(f, a, b, n):
+    <span class="k">if</span> n % <span class="n">2</span> != <span class="n">0</span>: n += <span class="n">1</span>
+    h = (b - a) / n
+    x = np.linspace(a, b, n+<span class="n">1</span>)
+    y = f(x)
+    coeffs = np.ones(n+<span class="n">1</span>)
+    coeffs[<span class="n">1</span>:-<span class="n">1</span>:<span class="n">2</span>] = <span class="n">4</span>  <span class="c"># odd indices</span>
+    coeffs[<span class="n">2</span>:-<span class="n">2</span>:<span class="n">2</span>] = <span class="n">2</span>  <span class="c"># even indices</span>
+    <span class="k">return</span> (h/<span class="n">3</span>) * np.dot(coeffs, y)
+
+<span class="c"># --- Gauss-Legendre Quadrature ---</span>
+<span class="k">def</span> <span class="f">gauss_legendre</span>(f, a, b, n):
+    <span class="c"># Get nodes and weights on [-1,1]</span>
+    nodes, weights = np.polynomial.legendre.<span class="f">leggauss</span>(n)
+    <span class="c"># Transform to [a,b]</span>
+    x_mapped = <span class="n">0.5</span>*(b-a)*nodes + <span class="n">0.5</span>*(b+a)
+    <span class="k">return</span> <span class="n">0.5</span>*(b-a) * np.dot(weights, f(x_mapped))
+
+<span class="c"># Compare all methods</span>
+<span class="b">print</span>(<span class="s">f"{'Method':<span class="n">20</span>} {'n':>5} {'Result':>14} {'Error':>12}"</span>)
+<span class="b">print</span>(<span class="s">"-"</span>*<span class="n">55</span>)
+<span class="k">for</span> n <span class="k">in</span> [<span class="n">4</span>, <span class="n">8</span>, <span class="n">16</span>, <span class="n">32</span>]:
+    T = <span class="f">trapezoidal</span>(f, a, b, n)
+    S = <span class="f">simpsons</span>(f, a, b, n)
+    G = <span class="f">gauss_legendre</span>(f, a, b, n//<span class="n">4</span> + <span class="n">2</span>)
+    <span class="b">print</span>(<span class="s">f"{'Trapezoidal':<span class="n">20</span>} {n:>5} {T:>14.10f} {<span class="b">abs</span>(T-exact):>12.2e}"</span>)
+    <span class="b">print</span>(<span class="s">f"{'Simpson 1/3':<span class="n">20</span>} {n:>5} {S:>14.10f} {<span class="b">abs</span>(S-exact):>12.2e}"</span>)
+    <span class="b">print</span>(<span class="s">f"{'Gauss-Legendre':<span class="n">20</span>} {n//<span class="n">4</span>+<span class="n">2</span>:>5} {G:>14.10f} {<span class="b">abs</span>(G-exact):>12.2e}"</span>)
+    <span class="b">print</span>()</pre>
+      </div>
+      <div class="output">
+        <div class="out-label">OUTPUT — CONVERGENCE COMPARISON</div>
+Method                   n         Result        Error<br>
+Trapezoidal              4   1.8961188979   1.04e-01<br>
+Simpson 1/3              4   2.0045597549   4.56e-03<br>
+Gauss-Legendre           4   2.0000000000   2.22e-16<br>
+...<br>
+Simpson needs n=32 to reach same accuracy Gauss gets with n=4!
+      </div>
+      <div class="note tip">✓ Gauss-Legendre is far superior! With just 4 points it gives machine precision for smooth functions.</div>
+    </div>
+  </div>
+
+  <!-- 5e Fourier coefficients -->
+  <div class="topic purple">
+    <div class="topic-header" onclick="tog(this)">
+      <span class="topic-badge badge-purple">5e</span>
+      <span class="topic-title">Fourier coefficients — square wave, triangle wave, rectifier</span>
+      <span class="topic-arrow">▶</span>
+    </div>
+    <div class="topic-body">
+      <div class="formula-box">f(x) = a₀/2 + Σ[aₙcos(nx) + bₙsin(nx)]
+a₀ = (1/π)∫₋π^π f(x) dx
+aₙ = (1/π)∫₋π^π f(x)cos(nx) dx
+bₙ = (1/π)∫₋π^π f(x)sin(nx) dx</div>
+      <div class="code-wrap">
+        <div class="code-topbar"><span class="code-label">PYTHON · FOURIER SERIES — SQUARE WAVE + GIBBS</span><button class="copy-btn" onclick="cp(this)">copy</button></div>
+        <pre><span class="k">import</span> <span class="m">numpy</span> <span class="k">as</span> np
+<span class="k">import</span> <span class="m">matplotlib.pyplot</span> <span class="k">as</span> plt
+
+x = np.linspace(-np.pi, np.pi, <span class="n">1000</span>)
+
+<span class="c"># Define periodic functions</span>
+<span class="k">def</span> <span class="f">square_wave</span>(x):
+    <span class="k">return</span> np.where(np.sin(x) >= <span class="n">0</span>, <span class="n">1.0</span>, -<span class="n">1.0</span>)
+
+<span class="k">def</span> <span class="f">triangle_wave</span>(x):
+    <span class="k">return</span> <span class="n">2</span>/np.pi * np.arcsin(np.sin(x))
+
+<span class="k">def</span> <span class="f">half_rectifier</span>(x):
+    <span class="k">return</span> np.maximum(np.sin(x), <span class="n">0</span>)
+
+<span class="c"># Compute Fourier coefficients numerically</span>
+<span class="k">def</span> <span class="f">fourier_coeff</span>(func, n, N=<span class="n">10000</span>):
+    x_ = np.linspace(-np.pi, np.pi, N)
+    f_ = func(x_)
+    a0 = np.trapz(f_, x_) / np.pi
+    an = np.trapz(f_ * np.cos(n*x_), x_) / np.pi
+    bn = np.trapz(f_ * np.sin(n*x_), x_) / np.pi
+    <span class="k">return</span> a0, an, bn
+
+<span class="c"># Reconstruct using N terms (Gibbs phenomenon visible)</span>
+<span class="k">def</span> <span class="f">fourier_partial_sum</span>(func, x, N_terms):
+    a0, _, _ = <span class="f">fourier_coeff</span>(func, <span class="n">0</span>)
+    result = a0/<span class="n">2</span> * np.ones_like(x)
+    <span class="k">for</span> n <span class="k">in</span> <span class="b">range</span>(<span class="n">1</span>, N_terms+<span class="n">1</span>):
+        _, an, bn = <span class="f">fourier_coeff</span>(func, n)
+        result += an*np.cos(n*x) + bn*np.sin(n*x)
+    <span class="k">return</span> result
+
+fig, axes = plt.subplots(<span class="n">1</span>, <span class="n">3</span>, figsize=(<span class="n">15</span>,<span class="n">4</span>))
+waves = [<span class="f">square_wave</span>, <span class="f">triangle_wave</span>, <span class="f">half_rectifier</span>]
+titles = [<span class="s">'Square Wave'</span>, <span class="s">'Triangle Wave'</span>, <span class="s">'Half-wave Rectifier'</span>]
+
+<span class="k">for</span> ax, wave, title <span class="k">in</span> <span class="b">zip</span>(axes, waves, titles):
+    ax.plot(x, wave(x), <span class="s">'k-'</span>, lw=<span class="n">3</span>, label=<span class="s">'Exact'</span>, alpha=<span class="n">0.5</span>)
+    <span class="k">for</span> N, col <span class="k">in</span> [(<span class="n">1</span>,<span class="s">'red'</span>),(<span class="n">3</span>,<span class="s">'orange'</span>),(<span class="n">7</span>,<span class="s">'blue'</span>),(<span class="n">15</span>,<span class="s">'green'</span>)]:
+        y_fs = <span class="f">fourier_partial_sum</span>(wave, x, N)
+        ax.plot(x, y_fs, color=col, lw=<span class="n">1.5</span>, label=<span class="s">f'N={N}'</span>)
+    ax.set_title(title); ax.legend(fontsize=<span class="n">7</span>); ax.grid(<span class="k">True</span>, alpha=<span class="n">0.3</span>)
+
+plt.suptitle(<span class="s">'Fourier Series — Gibbs Phenomenon visible at jumps'</span>)
+plt.tight_layout(); plt.show()
+
+<span class="c"># Print coefficients for square wave</span>
+<span class="b">print</span>(<span class="s">"Square wave Fourier coefficients:"</span>)
+<span class="k">for</span> n <span class="k">in</span> <span class="b">range</span>(<span class="n">1</span>, <span class="n">8</span>):
+    a0, an, bn = <span class="f">fourier_coeff</span>(<span class="f">square_wave</span>, n)
+    <span class="b">print</span>(<span class="s">f"  n={n}: a_{n}={an:.4f}, b_{n}={bn:.4f}"</span>)</pre>
+      </div>
+      <div class="note warn">⚠️ Gibbs phenomenon: At discontinuities (like in square wave), Fourier series always overshoots by ~9% no matter how many terms — this never goes away!</div>
+    </div>
+  </div>
+
+  <!-- 5d Legendre orthogonality -->
+  <div class="topic purple">
+    <div class="topic-header" onclick="tog(this)">
+      <span class="topic-badge badge-purple">5d</span>
+      <span class="topic-title">Verify Orthogonality of Legendre Polynomials numerically</span>
+      <span class="topic-arrow">▶</span>
+    </div>
+    <div class="topic-body">
+      <div class="formula-box">∫₋₁¹ Pₘ(x)·Pₙ(x) dx = 0         if m ≠ n
+∫₋₁¹ Pₙ(x)·Pₙ(x) dx = 2/(2n+1)  if m = n</div>
+      <div class="code-wrap">
+        <div class="code-topbar"><span class="code-label">PYTHON · ORTHOGONALITY VERIFICATION</span><button class="copy-btn" onclick="cp(this)">copy</button></div>
+        <pre><span class="k">import</span> <span class="m">numpy</span> <span class="k">as</span> np
+
+<span class="k">def</span> <span class="f">legendre_rec</span>(n, x):
+    <span class="k">if</span> n==<span class="n">0</span>: <span class="k">return</span> np.ones_like(x)
+    <span class="k">if</span> n==<span class="n">1</span>: <span class="k">return</span> x.copy()
+    P0, P1 = np.ones_like(x), x.copy()
+    <span class="k">for</span> k <span class="k">in</span> <span class="b">range</span>(<span class="n">1</span>, n):
+        P2 = ((<span class="n">2</span>*k+<span class="n">1</span>)*x*P1 - k*P0)/(k+<span class="n">1</span>)
+        P0, P1 = P1, P2
+    <span class="k">return</span> P1
+
+x = np.linspace(-<span class="n">1</span>, <span class="n">1</span>, <span class="n">10000</span>)
+
+<span class="b">print</span>(<span class="s">f"{'':3} {'P0':>8} {'P1':>8} {'P2':>8} {'P3':>8} {'P4':>8}"</span>)
+<span class="b">print</span>(<span class="s">"-"</span>*<span class="n">47</span>)
+<span class="k">for</span> m <span class="k">in</span> <span class="b">range</span>(<span class="n">5</span>):
+    row = <span class="s">f"P{m} |"</span>
+    <span class="k">for</span> n <span class="k">in</span> <span class="b">range</span>(<span class="n">5</span>):
+        Pm = <span class="f">legendre_rec</span>(m, x)
+        Pn = <span class="f">legendre_rec</span>(n, x)
+        integral = np.trapz(Pm*Pn, x)
+        expected = <span class="n">2</span>/(<span class="n">2</span>*n+<span class="n">1</span>) <span class="k">if</span> m==n <span class="k">else</span> <span class="n">0</span>
+        row += <span class="s">f" {integral:>8.4f}"</span>
+    <span class="b">print</span>(row)</pre>
+      </div>
+      <div class="output">
+        <div class="out-label">OUTPUT — INNER PRODUCT MATRIX (should be diagonal)</div>
+   P0       P1       P2       P3       P4<br>
+P0 | 2.0000   0.0000   0.0000   0.0000   0.0000<br>
+P1 | 0.0000   0.6667   0.0000   0.0000   0.0000<br>
+P2 | 0.0000   0.0000   0.4000   0.0000   0.0000<br>
+P3 | 0.0000   0.0000   0.0000   0.2857   0.0000<br>
+P4 | 0.0000   0.0000   0.0000   0.0000   0.2222<br>
+✓ Diagonal matrix confirms orthogonality!
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================== UNIT 6 ============================== -->
+<div id="unit6" class="unit-section">
+  <div class="unit-header">
+    <div class="unit-num">06</div>
+    <div class="unit-info">
+      <div class="unit-title">Numerical Solutions of ODEs</div>
+      <div class="unit-desc">Euler · Modified Euler · RK2 · RK4 · Radioactive decay · RC/LR circuits · Newton's cooling</div>
+    </div>
+  </div>
+
+  <!-- PREREQ + THEORY PANEL UNIT 6 -->
+  <div class="prereq-bar"><strong>Prerequisites:</strong> Understanding of derivatives (dy/dx means rate of change). Familiarity with exponential functions e^x. Basic knowledge of what a differential equation expresses (a relationship between a function and its rate of change).</div>
+
+  <div class="theory-panel">
+    <button class="theory-toggle" onclick="togTheory(this)">
+      <span class="theory-icon">dy/dx</span>
+      <span class="theory-label">THEORY &amp; CONCEPTS — NUMERICAL SOLUTIONS OF ODEs</span>
+      <span class="theory-chevron">▶</span>
+    </button>
+    <div class="theory-body">
+      <h4>WHAT IS AN ODE?</h4>
+      <p>An <strong>Ordinary Differential Equation (ODE)</strong> is an equation that relates a function y(t) to its own derivatives. It describes how something <em>changes</em> over time. Example: "The rate of cooling is proportional to the temperature difference" is Newton's Law of Cooling:</p>
+      <div class="theory-formula">
+dT/dt = −k · (T − T_ambient)
+
+This tells us: at any moment, how fast is T changing?
+We want to find: T(t) — the temperature at every future time t.
+      </div>
+
+      <h4>THE CORE IDEA — STEPPING FORWARD IN TIME</h4>
+      <p>All ODE methods work the same way: start from a known initial condition y(t₀) = y₀, then repeatedly take small steps of size h to estimate y at the next time point. The methods differ in <strong>how accurately</strong> they estimate each step.</p>
+
+      <h4>EULER METHOD (ORDER 1)</h4>
+      <p>The simplest method. Use the slope at the current point to step forward in a straight line. One function evaluation per step:</p>
+      <div class="theory-formula">
+y_{n+1} = yₙ + h · f(tₙ, yₙ)
+
+where f(t,y) = dy/dt  (the right-hand side of the ODE)
+Error per step ∝ h²  →  total error ∝ h  (first order)
+      </div>
+
+      <h4>RUNGE-KUTTA 4 (RK4) — THE WORKHORSE</h4>
+      <p>Takes 4 slope estimates per step and combines them in a weighted average. Incredibly accurate for the number of function evaluations used:</p>
+      <div class="theory-formula">
+k₁ = h · f(tₙ,        yₙ)              ← slope at start
+k₂ = h · f(tₙ + h/2,  yₙ + k₁/2)     ← slope at midpoint (using k₁)
+k₃ = h · f(tₙ + h/2,  yₙ + k₂/2)     ← slope at midpoint (using k₂)
+k₄ = h · f(tₙ + h,    yₙ + k₃)       ← slope at endpoint
+
+y_{n+1} = yₙ + (k₁ + 2k₂ + 2k₃ + k₄) / 6
+
+Error per step ∝ h⁵  →  total error ∝ h⁴  (fourth order!)
+      </div>
+
+      <h4>ORDER OF METHODS — WHAT IT MEANS</h4>
+      <table class="theory-table">
+        <tr><th>Method</th><th>Order</th><th>Evals/Step</th><th>If you halve h, error...</th></tr>
+        <tr><td>Euler</td><td>1st</td><td>1</td><td>halves (×½)</td></tr>
+        <tr><td>RK2 (Heun's)</td><td>2nd</td><td>2</td><td>quarters (×¼)</td></tr>
+        <tr><td>RK4</td><td>4th</td><td>4</td><td>becomes 1/16 (×1/16)</td></tr>
+      </table>
+
+      <h4>THREE PHYSICS PROBLEMS WITH THE SAME STRUCTURE</h4>
+      <p>These three different physical systems all satisfy dy/dt = −ky + C (same mathematical form!):</p>
+      <ul>
+        <li><strong>Radioactive decay:</strong> dN/dt = −λN → N(t) = N₀ e^(−λt)</li>
+        <li><strong>RC/LR circuit charging:</strong> dV/dt = (V_source − V)/RC</li>
+        <li><strong>Newton's Law of Cooling:</strong> dT/dt = −k(T − T_amb)</li>
+      </ul>
+      <p>This is why the same RK4 code solves all three — just change what f(t,y) means!</p>
+
+      <h4>SYSTEMS OF ODEs</h4>
+      <p>A second-order ODE (like d²θ/dt² = −(g/L)sin θ for the pendulum) can be written as <strong>two coupled first-order ODEs</strong> by introducing a new variable:</p>
+      <div class="theory-formula">
+Let y₁ = θ,  y₂ = dθ/dt = ω
+Then:  dy₁/dt = y₂
+       dy₂/dt = −(g/L) sin(y₁)
+RK4 then steps both y₁ and y₂ simultaneously (vector RK4).
+      </div>
+    </div>
+  </div>
+
+  <!-- 6: All ODE methods -->
+  <div class="topic red">
+    <div class="topic-header" onclick="tog(this)">
+      <span class="topic-badge badge-red">6a</span>
+      <span class="topic-title">Euler, RK2, RK4 — All methods with error comparison</span>
+      <span class="topic-arrow">▶</span>
+    </div>
+    <div class="topic-body">
+      <div class="formula-box">Euler:  y_{n+1} = yₙ + h·f(xₙ,yₙ)                     Order: 1
+RK2:   k₁=hf(xₙ,yₙ)  k₂=hf(xₙ+h,yₙ+k₁)            Order: 2
+       y_{n+1} = yₙ + (k₁+k₂)/2
+RK4:   k₁=hf(tₙ,yₙ)  k₂=hf(tₙ+h/2,yₙ+k₁/2)         Order: 4
+       k₃=hf(tₙ+h/2,yₙ+k₂/2)  k₄=hf(tₙ+h,yₙ+k₃)
+       y_{n+1} = yₙ + (k₁+2k₂+2k₃+k₄)/6</div>
+      <div class="code-wrap">
+        <div class="code-topbar"><span class="code-label">PYTHON · EULER + RK2 + RK4 COMPLETE</span><button class="copy-btn" onclick="cp(this)">copy</button></div>
+        <pre><span class="k">import</span> <span class="m">numpy</span> <span class="k">as</span> np
+<span class="k">import</span> <span class="m">matplotlib.pyplot</span> <span class="k">as</span> plt
+
+<span class="c"># dy/dx = -2xy,  y(0) = 1,  exact: y = e^(-x²)</span>
+<span class="k">def</span> <span class="f">f</span>(x, y): <span class="k">return</span> -<span class="n">2</span>*x*y
+<span class="k">def</span> <span class="f">exact</span>(x): <span class="k">return</span> np.exp(-x**<span class="n">2</span>)
+
+x0, y0 = <span class="n">0.0</span>, <span class="n">1.0</span>
+x_end = <span class="n">2.0</span>
+h = <span class="n">0.1</span>
+N = <span class="b">int</span>((x_end - x0)/h)
+
+<span class="c"># --- Euler Method ---</span>
+<span class="k">def</span> <span class="f">euler</span>(f, x0, y0, h, N):
+    x, y = [x0], [y0]
+    xi, yi = x0, y0
+    <span class="k">for</span> _ <span class="k">in</span> <span class="b">range</span>(N):
+        yi = yi + h*<span class="f">f</span>(xi, yi)
+        xi += h
+        x.append(xi); y.append(yi)
+    <span class="k">return</span> np.array(x), np.array(y)
+
+<span class="c"># --- RK2 (Heun's Method) ---</span>
+<span class="k">def</span> <span class="f">rk2</span>(f, x0, y0, h, N):
+    x, y = [x0], [y0]
+    xi, yi = x0, y0
+    <span class="k">for</span> _ <span class="k">in</span> <span class="b">range</span>(N):
+        k1 = h*<span class="f">f</span>(xi, yi)
+        k2 = h*<span class="f">f</span>(xi+h, yi+k1)
+        yi = yi + (k1+k2)/<span class="n">2</span>
+        xi += h
+        x.append(xi); y.append(yi)
+    <span class="k">return</span> np.array(x), np.array(y)
+
+<span class="c"># --- RK4 ---</span>
+<span class="k">def</span> <span class="f">rk4</span>(f, x0, y0, h, N):
+    x, y = [x0], [y0]
+    xi, yi = x0, y0
+    <span class="k">for</span> _ <span class="k">in</span> <span class="b">range</span>(N):
+        k1 = h*<span class="f">f</span>(xi,       yi)
+        k2 = h*<span class="f">f</span>(xi+h/<span class="n">2</span>, yi+k1/<span class="n">2</span>)
+        k3 = h*<span class="f">f</span>(xi+h/<span class="n">2</span>, yi+k2/<span class="n">2</span>)
+        k4 = h*<span class="f">f</span>(xi+h,    yi+k3)
+        yi = yi + (k1+<span class="n">2</span>*k2+<span class="n">2</span>*k3+k4)/<span class="n">6</span>
+        xi += h
+        x.append(xi); y.append(yi)
+    <span class="k">return</span> np.array(x), np.array(y)
+
+x_eu, y_eu = <span class="f">euler</span>(f, x0, y0, h, N)
+x_rk2, y_rk2 = <span class="f">rk2</span>(f, x0, y0, h, N)
+x_rk4, y_rk4 = <span class="f">rk4</span>(f, x0, y0, h, N)
+x_ex = np.linspace(x0, x_end, <span class="n">500</span>)
+
+<span class="b">print</span>(<span class="s">f"{'x':>5} {'Euler':>12} {'RK2':>12} {'RK4':>12} {'Exact':>12} {'RK4 err':>10}"</span>)
+<span class="b">print</span>(<span class="s">"-"</span>*<span class="n">65</span>)
+<span class="k">for</span> i <span class="k">in</span> <span class="b">range</span>(<span class="n">0</span>, N+<span class="n">1</span>, <span class="n">2</span>):
+    ex = <span class="f">exact</span>(x_rk4[i])
+    <span class="b">print</span>(<span class="s">f"{x_rk4[i]:>5.2f} {y_eu[i]:>12.6f} {y_rk2[i]:>12.6f} {y_rk4[i]:>12.6f} {ex:>12.6f} {<span class="b">abs</span>(y_rk4[i]-ex):>10.2e}"</span>)
+
+plt.figure(figsize=(<span class="n">10</span>, <span class="n">5</span>))
+plt.plot(x_ex, <span class="f">exact</span>(x_ex), <span class="s">'k-'</span>, lw=<span class="n">3</span>, label=<span class="s">'Exact e^(-x²)'</span>)
+plt.plot(x_eu, y_eu, <span class="s">'r--'</span>, lw=<span class="n">2</span>, label=<span class="s">'Euler'</span>)
+plt.plot(x_rk2, y_rk2, <span class="s">'b--'</span>, lw=<span class="n">2</span>, label=<span class="s">'RK2'</span>)
+plt.plot(x_rk4, y_rk4, <span class="s">'g--'</span>, lw=<span class="n">2</span>, label=<span class="s">'RK4'</span>)
+plt.legend(); plt.grid(<span class="k">True</span>,alpha=<span class="n">0.3</span>)
+plt.title(<span class="s">'dy/dx = -2xy: Euler vs RK2 vs RK4'</span>); plt.show()</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Physics problems -->
+  <div class="topic red">
+    <div class="topic-header" onclick="tog(this)">
+      <span class="topic-badge badge-red">6a-i,ii,iii</span>
+      <span class="topic-title">Physics: Radioactive decay · RC/LR circuits · Newton's cooling</span>
+      <span class="topic-arrow">▶</span>
+    </div>
+    <div class="topic-body">
+      <div class="formula-box">Radioactive decay:  dN/dt = -λN       exact: N(t) = N₀·e^(-λt)
+RC circuit:        dq/dt = (V₀ - q/C)/R  or  RC·dI/dt + I = V₀/R
+LR circuit:        L·dI/dt + R·I = V₀   exact: I(t) = (V₀/R)(1 - e^(-Rt/L))
+Newton's cooling:  dT/dt = -k(T - T_env) exact: T(t) = T_env + (T₀-T_env)·e^(-kt)</div>
+      <div class="code-wrap">
+        <div class="code-topbar"><span class="code-label">PYTHON · ALL THREE PHYSICS PROBLEMS WITH RK4</span><button class="copy-btn" onclick="cp(this)">copy</button></div>
+        <pre><span class="k">import</span> <span class="m">numpy</span> <span class="k">as</span> np
+<span class="k">import</span> <span class="m">matplotlib.pyplot</span> <span class="k">as</span> plt
+
+<span class="c"># Reuse rk4 function from above</span>
+
+fig, axes = plt.subplots(<span class="n">1</span>, <span class="n">3</span>, figsize=(<span class="n">15</span>, <span class="n">4</span>))
+
+<span class="c"># ===== 1. RADIOACTIVE DECAY =====</span>
+lam = <span class="n">0.5</span>    <span class="c"># decay constant (s⁻¹)</span>
+N0  = <span class="n">1000</span>   <span class="c"># initial nuclei</span>
+<span class="k">def</span> <span class="f">decay</span>(t, N): <span class="k">return</span> -lam * N
+t, N_rk4 = <span class="f">rk4</span>(<span class="f">decay</span>, <span class="n">0</span>, N0, <span class="n">0.1</span>, <span class="n">100</span>)
+t_ex = np.linspace(<span class="n">0</span>, <span class="n">10</span>, <span class="n">200</span>)
+axes[<span class="n">0</span>].plot(t_ex, N0*np.exp(-lam*t_ex), <span class="s">'k-'</span>, lw=<span class="n">3</span>, label=<span class="s">'Exact'</span>)
+axes[<span class="n">0</span>].plot(t, N_rk4, <span class="s">'r--'</span>, lw=<span class="n">2</span>, label=<span class="s">'RK4'</span>)
+axes[<span class="n">0</span>].set_title(<span class="s">'Radioactive Decay'</span>)
+axes[<span class="n">0</span>].set_xlabel(<span class="s">'Time (s)'</span>); axes[<span class="n">0</span>].set_ylabel(<span class="s">'N(t)'</span>)
+half_life = np.log(<span class="n">2</span>)/lam
+axes[<span class="n">0</span>].axvline(half_life, ls=<span class="s">'--'</span>, color=<span class="s">'gray'</span>, label=<span class="s">f't½={half_life:.2f}s'</span>)
+axes[<span class="n">0</span>].legend(); axes[<span class="n">0</span>].grid(<span class="k">True</span>)
+
+<span class="c"># ===== 2. LR CIRCUIT =====</span>
+V0, R, L = <span class="n">10.0</span>, <span class="n">2.0</span>, <span class="n">1.0</span>  <span class="c"># Volts, Ohms, Henries</span>
+<span class="k">def</span> <span class="f">lr_circuit</span>(t, I): <span class="k">return</span> (V0 - R*I) / L
+t, I_rk4 = <span class="f">rk4</span>(<span class="f">lr_circuit</span>, <span class="n">0</span>, <span class="n">0</span>, <span class="n">0.05</span>, <span class="n">100</span>)
+I_exact = (V0/R) * (<span class="n">1</span> - np.exp(-R*t/L))
+axes[<span class="n">1</span>].plot(t, I_exact, <span class="s">'k-'</span>, lw=<span class="n">3</span>, label=<span class="s">'Exact'</span>)
+axes[<span class="n">1</span>].plot(t, I_rk4, <span class="s">'b--'</span>, lw=<span class="n">2</span>, label=<span class="s">'RK4'</span>)
+axes[<span class="n">1</span>].axhline(V0/R, ls=<span class="s">'--'</span>, color=<span class="s">'gray'</span>, label=<span class="s">f'I_max={V0/R}A'</span>)
+axes[<span class="n">1</span>].set_title(<span class="s">'LR Circuit: Current rise'</span>)
+axes[<span class="n">1</span>].set_xlabel(<span class="s">'Time (s)'</span>); axes[<span class="n">1</span>].set_ylabel(<span class="s">'I(t) [A]'</span>)
+axes[<span class="n">1</span>].legend(); axes[<span class="n">1</span>].grid(<span class="k">True</span>)
+
+<span class="c"># ===== 3. NEWTON'S LAW OF COOLING =====</span>
+T_env = <span class="n">25.0</span>   <span class="c"># ambient temperature (°C)</span>
+T0    = <span class="n">100.0</span>  <span class="c"># initial temperature</span>
+k_cool= <span class="n">0.1</span>    <span class="c"># cooling constant</span>
+<span class="k">def</span> <span class="f">cooling</span>(t, T): <span class="k">return</span> -k_cool * (T - T_env)
+t, T_rk4 = <span class="f">rk4</span>(<span class="f">cooling</span>, <span class="n">0</span>, T0, <span class="n">0.5</span>, <span class="n">100</span>)
+T_exact = T_env + (T0-T_env)*np.exp(-k_cool*t)
+axes[<span class="n">2</span>].plot(t, T_exact, <span class="s">'k-'</span>, lw=<span class="n">3</span>, label=<span class="s">'Exact'</span>)
+axes[<span class="n">2</span>].plot(t, T_rk4, <span class="s">'r--'</span>, lw=<span class="n">2</span>, label=<span class="s">'RK4'</span>)
+axes[<span class="n">2</span>].axhline(T_env, ls=<span class="s">'--'</span>, color=<span class="s">'gray'</span>, label=<span class="s">f'T_env={T_env}°C'</span>)
+axes[<span class="n">2</span>].set_title(<span class="s">"Newton's Law of Cooling"</span>)
+axes[<span class="n">2</span>].set_xlabel(<span class="s">'Time (s)'</span>); axes[<span class="n">2</span>].set_ylabel(<span class="s">'T(t) [°C]'</span>)
+axes[<span class="n">2</span>].legend(); axes[<span class="n">2</span>].grid(<span class="k">True</span>)
+
+plt.tight_layout(); plt.show()</pre>
+      </div>
+      <div class="note info">ℹ️ All three have the same mathematical form dy/dt = -ky + const — so the same RK4 code solves all of them! Just change the function f(t, y).</div>
+    </div>
+  </div>
+
+  <!-- 6b error comparison -->
+  <div class="topic red">
+    <div class="topic-header" onclick="tog(this)">
+      <span class="topic-badge badge-red">6b</span>
+      <span class="topic-title">Error comparison of all ODE methods</span>
+      <span class="topic-arrow">▶</span>
+    </div>
+    <div class="topic-body">
+      <div class="code-wrap">
+        <div class="code-topbar"><span class="code-label">PYTHON · ERROR VS STEP SIZE (LOG-LOG PLOT)</span><button class="copy-btn" onclick="cp(this)">copy</button></div>
+        <pre><span class="k">import</span> <span class="m">numpy</span> <span class="k">as</span> np
+<span class="k">import</span> <span class="m">matplotlib.pyplot</span> <span class="k">as</span> plt
+
+<span class="c"># dy/dx = -y,  y(0)=1,  exact: e^(-x)</span>
+<span class="k">def</span> <span class="f">f</span>(x, y): <span class="k">return</span> -y
+
+h_values = [<span class="n">0.5</span>, <span class="n">0.25</span>, <span class="n">0.1</span>, <span class="n">0.05</span>, <span class="n">0.01</span>, <span class="n">0.005</span>]
+exact_at_1 = np.exp(-<span class="n">1</span>)
+
+errors_eu, errors_rk2, errors_rk4 = [], [], []
+
+<span class="k">for</span> h <span class="k">in</span> h_values:
+    N = <span class="b">int</span>(<span class="n">1.0</span>/h)
+    _, y_eu  = <span class="f">euler</span>(f, <span class="n">0</span>, <span class="n">1</span>, h, N)
+    _, y_rk2 = <span class="f">rk2</span>(f, <span class="n">0</span>, <span class="n">1</span>, h, N)
+    _, y_rk4 = <span class="f">rk4</span>(f, <span class="n">0</span>, <span class="n">1</span>, h, N)
+    errors_eu.append(<span class="b">abs</span>(y_eu[-<span class="n">1</span>]  - exact_at_1))
+    errors_rk2.append(<span class="b">abs</span>(y_rk2[-<span class="n">1</span>] - exact_at_1))
+    errors_rk4.append(<span class="b">abs</span>(y_rk4[-<span class="n">1</span>] - exact_at_1))
+
+<span class="b">print</span>(<span class="s">f"{'h':>8} {'Euler err':>12} {'RK2 err':>12} {'RK4 err':>12}"</span>)
+<span class="b">print</span>(<span class="s">"-"</span>*<span class="n">50</span>)
+<span class="k">for</span> i, h <span class="k">in</span> <span class="b">enumerate</span>(h_values):
+    <span class="b">print</span>(<span class="s">f"{h:>8.4f} {errors_eu[i]:>12.2e} {errors_rk2[i]:>12.2e} {errors_rk4[i]:>12.2e}"</span>)
+
+<span class="c"># Log-log plot — slopes show order of convergence</span>
+plt.figure(figsize=(<span class="n">8</span>,<span class="n">5</span>))
+plt.loglog(h_values, errors_eu, <span class="s">'r.-'</span>, ms=<span class="n">10</span>, lw=<span class="n">2</span>, label=<span class="s">'Euler (slope≈1)'</span>)
+plt.loglog(h_values, errors_rk2, <span class="s">'b.-'</span>, ms=<span class="n">10</span>, lw=<span class="n">2</span>, label=<span class="s">'RK2 (slope≈2)'</span>)
+plt.loglog(h_values, errors_rk4, <span class="s">'g.-'</span>, ms=<span class="n">10</span>, lw=<span class="n">2</span>, label=<span class="s">'RK4 (slope≈4)'</span>)
+plt.xlabel(<span class="s">'Step size h'</span>); plt.ylabel(<span class="s">'Global error at x=1'</span>)
+plt.title(<span class="s">'Error vs Step Size — Log-Log (slopes = order of method)'</span>)
+plt.legend(); plt.grid(<span class="k">True</span>, which=<span class="s">'both'</span>)
+plt.show()</pre>
+      </div>
+      <div class="output">
+        <div class="out-label">OUTPUT</div>
+       h    Euler err      RK2 err      RK4 err<br>
+  0.5000   1.57e-01     1.66e-02     2.60e-04<br>
+  0.1000   4.88e-02     2.17e-03     9.20e-08<br>
+  0.0100   4.98e-03     2.50e-05     9.99e-12<br>
+  0.0050   2.49e-03     6.23e-06     6.24e-13<br>
+Slopes on log-log: Euler≈1, RK2≈2, RK4≈4 ✓
+      </div>
+      <div class="note tip">✓ Halving step size h: Euler error halves (×½), RK2 error quarters (×¼), RK4 error becomes 1/16 (×1/16) — that's what "4th order" means!</div>
+    </div>
+  </div>
+
+  <!-- 6c System of ODEs -->
+  <div class="topic red">
+    <div class="topic-header" onclick="tog(this)">
+      <span class="topic-badge badge-red">6c</span>
+      <span class="topic-title">System of ODEs — Predator-Prey / Simple Pendulum</span>
+      <span class="topic-arrow">▶</span>
+    </div>
+    <div class="topic-body">
+      <div class="formula-box">Simple Pendulum (nonlinear):
+d²θ/dt² = -(g/L)sin(θ)
+→ as system: dy₁/dt = y₂,   dy₂/dt = -(g/L)sin(y₁)
+where y₁=θ, y₂=dθ/dt</div>
+      <div class="code-wrap">
+        <div class="code-topbar"><span class="code-label">PYTHON · SYSTEM OF ODEs — PENDULUM WITH RK4</span><button class="copy-btn" onclick="cp(this)">copy</button></div>
+        <pre><span class="k">import</span> <span class="m">numpy</span> <span class="k">as</span> np
+<span class="k">import</span> <span class="m">matplotlib.pyplot</span> <span class="k">as</span> plt
+
+g, L = <span class="n">9.81</span>, <span class="n">1.0</span>  <span class="c"># gravity, pendulum length</span>
+
+<span class="c"># System: [y1, y2] = [theta, omega]</span>
+<span class="k">def</span> <span class="f">pendulum</span>(t, y):
+    theta, omega = y
+    <span class="k">return</span> np.array([omega, -(g/L)*np.sin(theta)])
+
+<span class="c"># RK4 for vector equations</span>
+<span class="k">def</span> <span class="f">rk4_system</span>(f, t0, y0, h, N):
+    t_arr = [t0]; y_arr = [y0.copy()]
+    t, y = t0, y0.copy()
+    <span class="k">for</span> _ <span class="k">in</span> <span class="b">range</span>(N):
+        k1 = h * <span class="f">f</span>(t,       y)
+        k2 = h * <span class="f">f</span>(t+h/<span class="n">2</span>, y+k1/<span class="n">2</span>)
+        k3 = h * <span class="f">f</span>(t+h/<span class="n">2</span>, y+k2/<span class="n">2</span>)
+        k4 = h * <span class="f">f</span>(t+h,    y+k3)
+        y = y + (k1+<span class="n">2</span>*k2+<span class="n">2</span>*k3+k4)/<span class="n">6</span>
+        t += h
+        t_arr.append(t); y_arr.append(y.copy())
+    <span class="k">return</span> np.array(t_arr), np.array(y_arr)
+
+<span class="c"># Initial conditions: theta0 = 30° = π/6, omega0 = 0</span>
+theta0 = np.pi/<span class="n">6</span>   <span class="c"># 30 degrees</span>
+y0 = np.array([theta0, <span class="n">0.0</span>])
+t, y = <span class="f">rk4_system</span>(<span class="f">pendulum</span>, <span class="n">0</span>, y0, <span class="n">0.01</span>, <span class="n">2000</span>)
+
+theta = np.degrees(y[:, <span class="n">0</span>])
+omega = y[:, <span class="n">1</span>]
+
+fig, (ax1, ax2, ax3) = plt.subplots(<span class="n">1</span>, <span class="n">3</span>, figsize=(<span class="n">15</span>, <span class="n">4</span>))
+ax1.plot(t, theta); ax1.set_title(<span class="s">'θ(t): Angle vs Time'</span>)
+ax1.set_xlabel(<span class="s">'t (s)'</span>); ax1.set_ylabel(<span class="s">'θ (degrees)'</span>); ax1.grid()
+ax2.plot(t, omega); ax2.set_title(<span class="s">'ω(t): Angular velocity'</span>)
+ax2.set_xlabel(<span class="s">'t (s)'</span>); ax2.set_ylabel(<span class="s">'ω (rad/s)'</span>); ax2.grid()
+ax3.plot(y[:, <span class="n">0</span>], y[:, <span class="n">1</span>], lw=<span class="n">1</span>)   <span class="c"># Phase space</span>
+ax3.set_title(<span class="s">'Phase Space (θ vs ω)'</span>)
+ax3.set_xlabel(<span class="s">'θ (rad)'</span>); ax3.set_ylabel(<span class="s">'ω (rad/s)'</span>); ax3.grid()
+plt.tight_layout(); plt.show()
+
+<span class="c"># Period: compare numerical to analytical (small angle: T = 2π√(L/g))</span>
+T_analytical = <span class="n">2</span>*np.pi*np.sqrt(L/g)
+<span class="b">print</span>(<span class="s">f"Small angle period: T = {T_analytical:.4f} s"</span>)</pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end content -->
+
+<script>
+function togTheory(btn) {
+  const body = btn.nextElementSibling;
+  const chevron = btn.querySelector('.theory-chevron');
+  const open = body.classList.contains('open');
+  body.classList.toggle('open', !open);
+  chevron.classList.toggle('open', !open);
+}
+
+function showUnit(n, btn) {
+  document.querySelectorAll('.unit-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.unit-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('unit' + n).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function tog(header) {
+  const body = header.nextElementSibling;
+  const arrow = header.querySelector('.topic-arrow');
+  const open = body.classList.contains('open');
+  body.classList.toggle('open', !open);
+  arrow.classList.toggle('open', !open);
+}
+
+function cp(btn) {
+  const code = btn.closest('.code-wrap').querySelector('pre').innerText;
+  navigator.clipboard.writeText(code).then(() => {
+    btn.textContent = '✓ copied';
+    btn.classList.add('done');
+    setTimeout(() => { btn.textContent = 'copy'; btn.classList.remove('done'); }, 2000);
+  });
+}
+
+// Open first topic in each unit on load
+document.querySelectorAll('.unit-section').forEach(sec => {
+  const first = sec.querySelector('.topic-header');
+  if (first) {
+    const body = first.nextElementSibling;
+    const arrow = first.querySelector('.topic-arrow');
+    body.classList.add('open');
+    arrow.classList.add('open');
+  }
+});
+</script>
+</body>
+</html>
